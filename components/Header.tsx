@@ -7,11 +7,9 @@ import {
   ChevronDown,
   Globe,
   LogIn,
-  LogOut,
   Maximize2,
   Menu,
   Minimize2,
-  RefreshCw,
   Search,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -279,21 +277,8 @@ export function Header({
                           }}
                           className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#2A2D22] hover:bg-gray-50 cursor-pointer"
                         >
-                          <Globe className="h-4 w-4 text-[#8C8896]" />
+                          <Menu3DIcon name="website" className="h-5 w-5 shrink-0" />
                           <span>Kembali ke Website</span>
-                        </button>
-
-                        {/* Item 23: Ganti Akun */}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAccountMenuOpen(false);
-                            openLoginDialog();
-                          }}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#56632A] hover:bg-[#F5F8EB] cursor-pointer"
-                        >
-                          <RefreshCw className="h-4 w-4" />
-                          <span>Ganti Akun</span>
                         </button>
 
                         {/* Item 23: Keluar Akun */}
@@ -303,9 +288,9 @@ export function Header({
                             setAccountMenuOpen(false);
                             handleLogout();
                           }}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-pink-700 hover:bg-pink-50 cursor-pointer"
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#E55381] hover:bg-pink-50 cursor-pointer"
                         >
-                          <LogOut className="h-4 w-4" />
+                          <Menu3DIcon name="keluar" className="h-5 w-5 shrink-0" />
                           <span>Keluar Akun</span>
                         </button>
                       </div>

@@ -9,7 +9,11 @@ export type Menu3DIconName =
   | 'hasil'
   | 'selfie'
   | 'pengaturan'
-  | 'admin';
+  | 'admin'
+  | 'kuesioner'
+  | 'website'
+  | 'keluar'
+  | 'masuk';
 
 interface Menu3DIconProps {
   name: Menu3DIconName;
@@ -693,6 +697,338 @@ export function Menu3DIcon({ name, className = 'h-6 w-6' }: Menu3DIconProps) {
           {/* Center White Hole */}
           <circle cx="24" cy="24.6" r="6.2" fill="#BD204F" fillOpacity="0.3" />
           <circle cx="24" cy="24" r="6" fill="#FFFFFF" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (name === 'kuesioner') {
+    return (
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <filter
+            id={`shadow-${uid}`}
+            x="2"
+            y="2"
+            width="44"
+            height="44"
+            filterUnits="userSpaceOnUse"
+          >
+            <feDropShadow
+              dx="0"
+              dy="2.5"
+              stdDeviation="1.8"
+              floodColor="#C83E6B"
+              floodOpacity="0.28"
+            />
+          </filter>
+          <linearGradient
+            id={`board-grad-${uid}`}
+            x1="8"
+            y1="9"
+            x2="38"
+            y2="41"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#FF96B6" />
+            <stop offset="48%" stopColor="#FF5B8D" />
+            <stop offset="100%" stopColor="#DF2E64" />
+          </linearGradient>
+          <linearGradient
+            id={`clip-grad-${uid}`}
+            x1="18"
+            y1="5"
+            x2="30"
+            y2="14"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#FFF0EA" />
+            <stop offset="100%" stopColor="#F4C7B8" />
+          </linearGradient>
+        </defs>
+        <g filter={`url(#shadow-${uid})`}>
+          {/* 3D Bottom Base */}
+          <rect
+            x="9"
+            y="12"
+            width="30"
+            height="30"
+            rx="8.5"
+            fill="#C12253"
+          />
+          {/* Main Chubby Pink Clipboard Body */}
+          <rect
+            x="9"
+            y="10"
+            width="30"
+            height="30"
+            rx="8.5"
+            fill={`url(#board-grad-${uid})`}
+          />
+          {/* Top Specular Gloss */}
+          <path
+            d="M16.5 10H31.5C35.9 10 39 13.1 39 17.5V18H9V17.5C9 13.1 12.1 10 16.5 10Z"
+            fill="white"
+            fillOpacity="0.18"
+          />
+          {/* Cream/Peach 3D Top Clip */}
+          <rect
+            x="17.5"
+            y="6"
+            width="13"
+            height="7.5"
+            rx="3.75"
+            fill={`url(#clip-grad-${uid})`}
+          />
+          <circle cx="24" cy="9.2" r="1.4" fill="#D99B8A" />
+          {/* Crisp White Checkmark */}
+          <path
+            d="M17.5 25.8L22 30.2L31 21"
+            stroke="#FFFFFF"
+            strokeWidth="3.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (name === 'website') {
+    return (
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <filter
+            id={`shadow-${uid}`}
+            x="2"
+            y="3"
+            width="44"
+            height="44"
+            filterUnits="userSpaceOnUse"
+          >
+            <feDropShadow
+              dx="0"
+              dy="2"
+              stdDeviation="1.6"
+              floodColor="#567328"
+              floodOpacity="0.26"
+            />
+          </filter>
+          <linearGradient
+            id={`globe-grad-${uid}`}
+            x1="8"
+            y1="8"
+            x2="38"
+            y2="40"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#B4D77C" />
+            <stop offset="50%" stopColor="#8BB44E" />
+            <stop offset="100%" stopColor="#658C31" />
+          </linearGradient>
+        </defs>
+        <g filter={`url(#shadow-${uid})`}>
+          {/* 3D Soft Back Ring */}
+          <circle
+            cx="24"
+            cy="24.8"
+            r="15.5"
+            stroke="#597C2A"
+            strokeOpacity="0.35"
+            strokeWidth="3.2"
+          />
+          {/* Outer Circle */}
+          <circle
+            cx="24"
+            cy="24"
+            r="15.5"
+            stroke={`url(#globe-grad-${uid})`}
+            strokeWidth="3.2"
+          />
+          {/* Inner Vertical Meridian Ellipse */}
+          <ellipse
+            cx="24"
+            cy="24"
+            rx="7"
+            ry="15.5"
+            stroke={`url(#globe-grad-${uid})`}
+            strokeWidth="2.8"
+          />
+          {/* Center Vertical Axis */}
+          <line
+            x1="24"
+            y1="8.5"
+            x2="24"
+            y2="39.5"
+            stroke={`url(#globe-grad-${uid})`}
+            strokeWidth="2.6"
+          />
+          {/* Equator Line */}
+          <line
+            x1="8.5"
+            y1="24"
+            x2="39.5"
+            y2="24"
+            stroke={`url(#globe-grad-${uid})`}
+            strokeWidth="2.8"
+          />
+          {/* Upper Latitude */}
+          <path
+            d="M11 16.5C15 18.2 19.3 19 24 19C28.7 19 33 18.2 37 16.5"
+            stroke={`url(#globe-grad-${uid})`}
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          {/* Lower Latitude */}
+          <path
+            d="M11 31.5C15 29.8 19.3 29 24 29C28.7 29 33 29.8 37 31.5"
+            stroke={`url(#globe-grad-${uid})`}
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (name === 'keluar') {
+    return (
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <filter
+            id={`shadow-${uid}`}
+            x="2"
+            y="2"
+            width="44"
+            height="44"
+            filterUnits="userSpaceOnUse"
+          >
+            <feDropShadow
+              dx="0"
+              dy="2.2"
+              stdDeviation="1.7"
+              floodColor="#C83E6B"
+              floodOpacity="0.28"
+            />
+          </filter>
+          <linearGradient
+            id={`power-grad-${uid}`}
+            x1="10"
+            y1="8"
+            x2="38"
+            y2="40"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#FF8DB2" />
+            <stop offset="50%" stopColor="#FF5287" />
+            <stop offset="100%" stopColor="#D9255C" />
+          </linearGradient>
+        </defs>
+        <g filter={`url(#shadow-${uid})`}>
+          {/* 3D Under-Shadow */}
+          <path
+            d="M16.2 13.8C12.2 16.6 9.8 21.2 9.8 26.2C9.8 34.1 16.2 40.5 24 40.5C31.8 40.5 38.2 34.1 38.2 26.2C38.2 21.2 35.8 16.6 31.8 13.8"
+            stroke="#BD1E4F"
+            strokeOpacity="0.35"
+            strokeWidth="4.8"
+            strokeLinecap="round"
+            transform="translate(0, 1.3)"
+          />
+          {/* Power Outer Ring */}
+          <path
+            d="M16.2 13.8C12.2 16.6 9.8 21.2 9.8 26.2C9.8 34.1 16.2 40.5 24 40.5C31.8 40.5 38.2 34.1 38.2 26.2C38.2 21.2 35.8 16.6 31.8 13.8"
+            stroke={`url(#power-grad-${uid})`}
+            strokeWidth="4.6"
+            strokeLinecap="round"
+          />
+          {/* Top Vertical Bar */}
+          <line
+            x1="24"
+            y1="8"
+            x2="24"
+            y2="23.5"
+            stroke={`url(#power-grad-${uid})`}
+            strokeWidth="4.8"
+            strokeLinecap="round"
+          />
+          {/* Subtle Specular Dot Highlight */}
+          <circle cx="24" cy="9.5" r="1.1" fill="white" fillOpacity="0.45" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (name === 'masuk') {
+    return (
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <filter
+            id={`shadow-${uid}`}
+            x="2"
+            y="2"
+            width="44"
+            height="44"
+            filterUnits="userSpaceOnUse"
+          >
+            <feDropShadow
+              dx="0"
+              dy="2.2"
+              stdDeviation="1.7"
+              floodColor="#C83E6B"
+              floodOpacity="0.26"
+            />
+          </filter>
+          <linearGradient
+            id={`login-grad-${uid}`}
+            x1="8"
+            y1="8"
+            x2="40"
+            y2="40"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#FF94B4" />
+            <stop offset="50%" stopColor="#FF598B" />
+            <stop offset="100%" stopColor="#D9295D" />
+          </linearGradient>
+        </defs>
+        <g filter={`url(#shadow-${uid})`}>
+          <path
+            d="M27 10H34C36.8 10 39 12.2 39 15V33C39 35.8 36.8 38 34 38H27"
+            stroke={`url(#login-grad-${uid})`}
+            strokeWidth="4.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M9 24H29M29 24L22.5 17.5M29 24L22.5 30.5"
+            stroke={`url(#login-grad-${uid})`}
+            strokeWidth="4.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
       </svg>
     );

@@ -15,7 +15,6 @@ import {
   LogOut,
   Mail,
   Phone,
-  RefreshCw,
   Save,
   ShieldCheck,
   Sparkles,
@@ -1205,7 +1204,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                           </div>
                         </form>
 
-                        {/* Kolom Kanan: Aksi Akun, Ganti Akun, Keluar Akun, & Mode Admin (Items 22 & 23) */}
+                        {/* Kolom Kanan: Aksi Akun, Keluar Akun, & Mode Admin */}
                         <div className="lg:col-span-5 space-y-4">
                           <div className="rounded-[24px] border border-[#ECE7F2] bg-white p-6 shadow-2xs space-y-4">
                             <h2 className="font-heading text-lg font-bold text-[#2A2D22]">
@@ -1213,24 +1212,11 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                             </h2>
                             <p className="text-xs leading-relaxed text-[#6E6A6C]">
                               {session?.role === 'admin'
-                                ? 'Akun Anda memiliki lisensi Admin. Anda dapat mengelola pengguna terdaftar dan materi pembelajaran, berganti akun, atau kembali ke halaman Website utama.'
-                                : 'Ibu dapat berganti akun pengguna terdaftar atau kembali ke halaman Website utama kapan saja.'}
+                                ? 'Akun Anda memiliki lisensi Admin. Anda dapat mengelola pengguna terdaftar dan materi pembelajaran, keluar dari sesi saat ini, atau kembali ke halaman Website utama.'
+                                : 'Ibu dapat keluar dari akun saat ini atau kembali ke halaman Website utama kapan saja.'}
                             </p>
 
                             <div className="space-y-2.5 pt-1">
-                              {/* Item 23: Tombol Ganti Akun */}
-                              <button
-                                type="button"
-                                onClick={openLoginDialog}
-                                className="flex w-full items-center justify-between rounded-2xl border border-[#E4EAC9] bg-[#F5F8EB] px-4 py-3 text-left text-xs font-bold text-[#56632A] hover:bg-[#ebf0d8] transition-colors cursor-pointer"
-                              >
-                                <span className="flex items-center gap-2.5">
-                                  <RefreshCw className="h-4 w-4" />
-                                  <span>Ganti Akun Pengguna</span>
-                                </span>
-                                <ArrowRight className="h-4 w-4" />
-                              </button>
-
                               {/* Pintasan Panel Admin: HANYA MUNCUL JIKA MEMILIKI LISENSI ADMIN */}
                               {session?.role === 'admin' && (
                                 <button

@@ -5,11 +5,6 @@ import Image from 'next/image';
 import {
   ChevronLeft,
   ChevronRight,
-  ClipboardCheck,
-  Globe,
-  LogIn,
-  Power,
-  RefreshCw,
   X,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -219,14 +214,13 @@ export function SidebarNav({
       </div>
 
       {/* ===================================================================
-          3. BAGIAN BAWAH: KEMBALI KE WEBSITE, KUESIONER, GANTI AKUN & KELUAR
-             (Items 22 & 23 Client Brief)
+          3. BAGIAN BAWAH: KUESIONER, KEMBALI KE WEBSITE, & KELUAR AKUN
          =================================================================== */}
       <div
         className={`w-full pt-2.5 border-t border-[#F0ECF5] ${
           isCollapsed
-            ? 'flex flex-col items-center gap-1'
-            : 'space-y-1'
+            ? 'flex flex-col items-center gap-1.5'
+            : 'space-y-1.5'
         }`}
       >
         {/* Kuesioner Kecemasan */}
@@ -240,9 +234,9 @@ export function SidebarNav({
             }}
             title="Kuesioner Kecemasan"
             aria-label="Kuesioner Kecemasan"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-[#C84B71] hover:bg-[#FDF2F5] transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#C84B71] hover:bg-[#FDF2F5] transition-colors cursor-pointer"
           >
-            <ClipboardCheck className="h-4 w-4" />
+            <Menu3DIcon name="kuesioner" className="h-6 w-6" />
           </button>
         ) : (
           <button
@@ -252,9 +246,12 @@ export function SidebarNav({
               if (!session) openLoginDialog();
               else openAnxietyDialog();
             }}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#6E6A6C] hover:bg-[#FDF2F5] hover:text-[#C84B71] transition-colors cursor-pointer"
+            className="group flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-[13px] font-medium text-[#5E5A5C] hover:bg-[#FDF2F5] hover:text-[#C84B71] transition-colors cursor-pointer"
           >
-            <ClipboardCheck className="h-4 w-4 text-[#C84B71] shrink-0" />
+            <Menu3DIcon
+              name="kuesioner"
+              className="h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="truncate">Kuesioner Kecemasan</span>
           </button>
         )}
@@ -269,9 +266,9 @@ export function SidebarNav({
             }}
             title="Kembali ke Website"
             aria-label="Kembali ke Website"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-[#6E6A6C] hover:bg-[#FAF8FC] hover:text-[#2A2D22] transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#6E6A6C] hover:bg-[#F5F8EB] transition-colors cursor-pointer"
           >
-            <Globe className="h-4 w-4" />
+            <Menu3DIcon name="website" className="h-6 w-6" />
           </button>
         ) : (
           <button
@@ -280,70 +277,47 @@ export function SidebarNav({
               if (onCloseMobile) onCloseMobile();
               enterLandingPage();
             }}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#6E6A6C] hover:bg-gray-50 hover:text-[#2A2D22] transition-colors cursor-pointer"
+            className="group flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-[13px] font-medium text-[#5E5A5C] hover:bg-[#F5F8EB] hover:text-[#2A2D22] transition-colors cursor-pointer"
           >
-            <Globe className="h-4 w-4 text-[#8C8896] shrink-0" />
+            <Menu3DIcon
+              name="website"
+              className="h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="truncate">Kembali ke Website</span>
           </button>
         )}
 
-        {/* Item 23: Tombol Ganti Akun / Keluar Akun */}
+        {/* Item 23: Tombol Keluar Akun (atau Masuk bila guest) */}
         {session ? (
-          <>
-            {isCollapsed ? (
-              <button
-                type="button"
-                onClick={() => {
-                  if (onCloseMobile) onCloseMobile();
-                  openLoginDialog();
-                }}
-                title="Ganti Akun"
-                aria-label="Ganti Akun"
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-[#56632A] hover:bg-[#F5F8EB] transition-colors cursor-pointer"
-              >
-                <RefreshCw className="h-4 w-4" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  if (onCloseMobile) onCloseMobile();
-                  openLoginDialog();
-                }}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#56632A] hover:bg-[#F5F8EB] transition-colors cursor-pointer"
-              >
-                <RefreshCw className="h-4 w-4 shrink-0" />
-                <span className="truncate">Ganti Akun</span>
-              </button>
-            )}
-
-            {isCollapsed ? (
-              <button
-                type="button"
-                onClick={() => {
-                  if (onCloseMobile) onCloseMobile();
-                  handleLogout();
-                }}
-                title="Keluar dari Akun"
-                aria-label="Keluar dari Akun"
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-pink-700 hover:bg-pink-50 transition-colors cursor-pointer"
-              >
-                <Power className="h-4 w-4" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  if (onCloseMobile) onCloseMobile();
-                  handleLogout();
-                }}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-pink-700 hover:bg-pink-50 transition-colors cursor-pointer"
-              >
-                <Power className="h-4 w-4 shrink-0" />
-                <span className="truncate">Keluar Akun</span>
-              </button>
-            )}
-          </>
+          isCollapsed ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (onCloseMobile) onCloseMobile();
+                handleLogout();
+              }}
+              title="Keluar dari Akun"
+              aria-label="Keluar dari Akun"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-[#E55381] hover:bg-pink-50 transition-colors cursor-pointer"
+            >
+              <Menu3DIcon name="keluar" className="h-6 w-6" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                if (onCloseMobile) onCloseMobile();
+                handleLogout();
+              }}
+              className="group flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-[13px] font-bold text-[#E55381] hover:bg-pink-50 transition-colors cursor-pointer"
+            >
+              <Menu3DIcon
+                name="keluar"
+                className="h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-105"
+              />
+              <span className="truncate">Keluar Akun</span>
+            </button>
+          )
         ) : isCollapsed ? (
           <button
             type="button"
@@ -353,9 +327,9 @@ export function SidebarNav({
             }}
             title="Masuk / Daftar Akun"
             aria-label="Masuk / Daftar Akun"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-[#C84B71] hover:bg-pink-50 transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#C84B71] hover:bg-pink-50 transition-colors cursor-pointer"
           >
-            <LogIn className="h-4 w-4" />
+            <Menu3DIcon name="masuk" className="h-6 w-6" />
           </button>
         ) : (
           <button
@@ -364,9 +338,12 @@ export function SidebarNav({
               if (onCloseMobile) onCloseMobile();
               openLoginDialog();
             }}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-xs font-bold text-[#C84B71] hover:bg-pink-50 transition-colors cursor-pointer"
+            className="group flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-[13px] font-bold text-[#C84B71] hover:bg-pink-50 transition-colors cursor-pointer"
           >
-            <LogIn className="h-4 w-4 shrink-0" />
+            <Menu3DIcon
+              name="masuk"
+              className="h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="truncate">Masuk / Daftar Akun</span>
           </button>
         )}
