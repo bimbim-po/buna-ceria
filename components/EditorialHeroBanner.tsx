@@ -12,6 +12,8 @@ export interface EditorialHeroBannerProps {
   characterAlt?: string;
   /** Pre-rendered full photographic landscape banner asset (from client) */
   bannerImageSrc?: string;
+  /** Optional crisp live HTML uppercase title rendered on left side when banner asset has no baked title */
+  liveTitle?: string;
   /** Micro-badge pill on the left side of the character */
   leftBadge?: {
     icon: React.ReactNode;
@@ -48,6 +50,7 @@ export function EditorialHeroBanner({
   characterSrc,
   characterAlt,
   bannerImageSrc,
+  liveTitle,
   leftBadge,
   rightBadge,
   subtitle,
@@ -97,11 +100,25 @@ export function EditorialHeroBanner({
             </span>
           )}
 
-          {/* Bottom-left live subtitle overlay (when raster text is cleaned) */}
-          {showLiveSubtitle && subtitle && (
-            <p className="pointer-events-none absolute left-[3.2%] bottom-[6.5%] hidden sm:block max-w-[38%] md:max-w-[40%] text-[10px] md:text-[11.5px] lg:text-[12.5px] font-semibold uppercase tracking-[0.04em] text-white/95 leading-[1.35] drop-shadow-[0_2px_6px_rgba(40,10,20,0.35)]">
-              {subtitle}
-            </p>
+          {/* Left-side live Title & Subtitle overlay when banner asset is clean artwork */}
+          {liveTitle ? (
+            <div className="pointer-events-none absolute inset-y-0 left-[3.2%] right-[46%] sm:right-[44%] flex flex-col justify-center sm:justify-end pb-[4%] sm:pb-[6%] pt-[12%] sm:pt-[18%]">
+              <h1 className="font-sans font-black uppercase tracking-tight text-white/90 leading-[1.02] text-lg xs:text-2xl sm:text-3xl md:text-4xl lg:text-[2.85rem] xl:text-[3.35rem] drop-shadow-[0_3px_10px_rgba(0,0,0,0.22)]">
+                {liveTitle}
+              </h1>
+              {showLiveSubtitle && subtitle && (
+                <p className="mt-2 sm:mt-3 hidden sm:block max-w-[92%] text-[10.5px] md:text-xs lg:text-[13px] font-medium uppercase tracking-[0.04em] text-white/92 leading-[1.45] drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+          ) : (
+            showLiveSubtitle &&
+            subtitle && (
+              <p className="pointer-events-none absolute left-[3.2%] bottom-[6.5%] hidden sm:block max-w-[38%] md:max-w-[40%] text-[10px] md:text-[11.5px] lg:text-[12.5px] font-semibold uppercase tracking-[0.04em] text-white/95 leading-[1.35] drop-shadow-[0_2px_6px_rgba(40,10,20,0.35)]">
+                {subtitle}
+              </p>
+            )
           )}
 
           {/* Bottom-right tactile editorial CTA button (Tablet & Desktop) */}

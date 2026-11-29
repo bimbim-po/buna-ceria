@@ -128,7 +128,7 @@ const UNIFIED_LEARNING_CARDS: UnifiedCard[] = [
     badgeTextColor: 'text-[#C84B71]',
     cardGradient: 'bg-gradient-to-b from-white via-white to-[#FFF5F8]',
     cardBorder: 'border-[#F0E6EC] hover:border-[#D9A7B8]',
-    imageSrc: '/modul-3d-1.webp',
+    imageSrc: '/modul-3d-adaptasi.webp',
     imageAlt: 'Ilustrasi Adaptasi Perasaan di Masa Nifas',
     type: 'module',
     moduleId: 'materi-1',
@@ -744,6 +744,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                       {/* Editorial Hero Banner: Kurikulum 3 Level */}
                       <EditorialHeroBanner
                         bannerImageSrc="/hero-banner-materi.webp"
+                        liveTitle="MODUL MATERI"
                         bgText="3 LEVEL BELAJAR"
                         characterSrc="/hero-materi-mentor.webp"
                         characterAlt="Mentor Edukasi Materi Masa Nifas"
@@ -758,6 +759,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                           icon: <CheckCircle className="h-3 w-3 text-lime-200" />,
                           label: `${completedModules} dari ${modules.length} modul selesai`,
                         }}
+                        showLiveSubtitle={true}
                         subtitle="Pelajari 4 modul interaktif, uji pemahaman mandiri melalui kuis ramah, dan rekam refleksi harian."
                         actionButton={{
                           label: "Mulai belajar",
@@ -978,20 +980,22 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                     >
                       <EditorialHeroBanner
                         bannerImageSrc="/hero-banner-tips.webp"
-                        bgText="KEBUN BUAH DELIMA"
+                        liveTitle="KEBUN BUNGA DELIMA"
+                        bgText="KEBUN BUNGA DELIMA"
                         characterSrc="/hero-tips-kaka.webp"
-                        characterAlt="Pendamping Kebun Buah Delima Buna Ceria"
-                        bgGradientClass="bg-gradient-to-r from-[#4E1E2F] via-[#66283F] to-[#4E1E2F]"
-                        shadowClass="shadow-[0_8px_24px_rgba(78,30,47,0.08),0_2px_6px_rgba(0,0,0,0.03)]"
-                        accentColor="#8E3556"
+                        characterAlt="Pendamping Kebun Bunga Delima Buna Ceria"
+                        bgGradientClass="bg-gradient-to-r from-[#9E3131] via-[#C44242] to-[#9E3131]"
+                        shadowClass="shadow-[0_8px_24px_rgba(158,49,49,0.12),0_2px_6px_rgba(0,0,0,0.04)]"
+                        accentColor="#B83838"
                         leftBadge={{
-                          icon: <Sparkles className="h-3 w-3 text-pink-200" />,
+                          icon: <Sparkles className="h-3 w-3 text-amber-200" />,
                           label: "Gamifikasi Poin & Tanaman",
                         }}
                         rightBadge={{
-                          icon: <Sparkles className="h-3 w-3 text-pink-200" />,
+                          icon: <Sparkles className="h-3 w-3 text-amber-200" />,
                           label: `${progress?.pomegranateGarden?.points ?? 0}/100 Poin`,
                         }}
+                        showLiveSubtitle={true}
                         subtitle="Kumpulkan poin dari menonton video, mendengar audio, dan bermain game tebak gambar materi kecukupan ASI tiap 2 hari untuk memekarkan Bunga Delima Bunda."
                         actionButton={{
                           label: "Buka kebun",
