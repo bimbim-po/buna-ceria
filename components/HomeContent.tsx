@@ -996,6 +996,8 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                           label: `${progress?.pomegranateGarden?.points ?? 0}/100 Poin`,
                         }}
                         showLiveSubtitle={true}
+                        subtitleColor="#FFF1D9"
+                        subtitleTextShadow="0 1px 3px rgba(55, 25, 10, 0.85), 0 2px 8px rgba(40, 15, 5, 0.55)"
                         subtitle="Kumpulkan poin dari menonton video, mendengar audio, dan bermain game tebak gambar materi kecukupan ASI tiap 2 hari untuk memekarkan Bunga Delima Bunda."
                         actionButton={{
                           label: "Buka kebun",

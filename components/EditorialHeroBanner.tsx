@@ -28,6 +28,10 @@ export interface EditorialHeroBannerProps {
   };
   /** Uppercase mission/subheading text on the bottom-left */
   subtitle: string;
+  /** Optional text color for live subtitle overlay */
+  subtitleColor?: string;
+  /** Optional CSS text-shadow for live subtitle overlay */
+  subtitleTextShadow?: string;
   /** Render live subtitle overlay on bottom-left of photographic banner */
   showLiveSubtitle?: boolean;
   /** Interactive button pill on the bottom-right */
@@ -54,6 +58,8 @@ export function EditorialHeroBanner({
   leftBadge,
   rightBadge,
   subtitle,
+  subtitleColor = '#FFFFFF',
+  subtitleTextShadow,
   showLiveSubtitle = false,
   actionButton,
   bgGradientClass,
@@ -114,8 +120,15 @@ export function EditorialHeroBanner({
               </h1>
               {showLiveSubtitle && subtitle && (
                 <p
-                  style={{ color: '#FFFFFF' }}
-                  className="mt-2 sm:mt-3 hidden sm:block max-w-[92%] text-[10.5px] md:text-xs lg:text-[13px] font-medium uppercase tracking-[0.04em] !text-white leading-[1.45] drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
+                  style={{
+                    color: subtitleColor,
+                    ...(subtitleTextShadow
+                      ? { textShadow: subtitleTextShadow }
+                      : {}),
+                  }}
+                  className={`mt-2 sm:mt-3 hidden sm:block max-w-[92%] text-[10.5px] md:text-xs lg:text-[13px] font-medium uppercase tracking-[0.04em] leading-[1.45] ${
+                    subtitleTextShadow ? '' : 'drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]'
+                  }`}
                 >
                   {subtitle}
                 </p>
