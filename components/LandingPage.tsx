@@ -424,12 +424,12 @@ export function LandingPage() {
                 onClick={() => enterWebApp('materi')}
                 className="flex flex-col items-center text-center rounded-[22px] border border-[#F5DCE4] bg-white p-5 shadow-[0_6px_24px_rgba(200,75,113,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F0B8C8] hover:shadow-[0_14px_32px_rgba(228,108,142,0.15)] active:scale-[0.98] cursor-pointer"
               >
-                <div className="relative h-24 w-24 shrink-0">
+                <div className="relative h-28 w-28 shrink-0">
                   <Image
                     src="/feature-tips.webp"
                     alt="Kenali dan kelola kecemasan masa nifas"
                     fill
-                    sizes="96px"
+                    sizes="112px"
                     className="object-contain"
                   />
                 </div>
@@ -447,12 +447,12 @@ export function LandingPage() {
                 onClick={() => enterWebApp('tips')}
                 className="flex flex-col items-center text-center rounded-[22px] border border-[#F5DCE4] bg-white p-5 shadow-[0_6px_24px_rgba(200,75,113,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F0B8C8] hover:shadow-[0_14px_32px_rgba(228,108,142,0.15)] active:scale-[0.98] cursor-pointer"
               >
-                <div className="relative h-24 w-24 shrink-0">
+                <div className="relative h-28 w-28 shrink-0">
                   <Image
                     src="/feature-stages.webp"
                     alt="Tahapan menyusui dan istirahat cukup"
                     fill
-                    sizes="96px"
+                    sizes="112px"
                     className="object-contain"
                   />
                 </div>
@@ -470,12 +470,12 @@ export function LandingPage() {
                 onClick={() => enterWebApp('beranda')}
                 className="flex flex-col items-center text-center rounded-[22px] border border-[#F5DCE4] bg-white p-5 shadow-[0_6px_24px_rgba(200,75,113,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F0B8C8] hover:shadow-[0_14px_32px_rgba(228,108,142,0.15)] active:scale-[0.98] cursor-pointer"
               >
-                <div className="relative h-24 w-24 shrink-0">
+                <div className="relative h-28 w-28 shrink-0">
                   <Image
                     src="/feature-consult.webp"
                     alt="Belajar di BUNA CERIA!"
                     fill
-                    sizes="96px"
+                    sizes="112px"
                     className="object-contain"
                   />
                 </div>
@@ -598,7 +598,7 @@ export function LandingPage() {
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
               {/* Left Column: Ilustrasi Ibu & Bayi Daftar Pustaka */}
               <div className="lg:col-span-5">
-                <div className="relative aspect-square max-w-[380px] mx-auto w-full overflow-hidden rounded-[24px] bg-[#C94444] shadow-sm">
+                <div className="relative aspect-square max-w-[380px] mx-auto w-full overflow-hidden rounded-[24px] bg-[#FAF3E6] shadow-sm">
                   <Image
                     src="/scan-1.webp"
                     alt="Ibu Masa Nifas Memeluk Buah Hati — Daftar Pustaka Buna Ceria"
