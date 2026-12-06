@@ -41,16 +41,16 @@ export const uiContent = {
   feelingsSection: {
     sectionTitle: 'Apa yang Sedang Bunda Rasakan Hari Ini?',
     sectionSubtitle:
-      'Pilih perasaan yang sedang Bunda hadapi selama masa nifas untuk melihat tips praktis, atau isi Skrining Kecemasan PASS agar tersimpan di riwayat Bunda.',
-    checkAnxietyButton: 'Isi Skrining Kecemasan (PASS)',
+      'Pilih perasaan yang sedang Bunda hadapi selama masa nifas untuk melihat tips praktis, atau isi Skrining EPDS agar tersimpan di riwayat Bunda.',
+    checkAnxietyButton: 'Isi Skrining EPDS (10 Soal)',
     contactExpertButton: 'Tanya Bidan / Ahli',
   },
   learningSection: {
-    sectionTitle: '4 Level Tahapan Pembelajaran',
+    sectionTitle: '3 Level Tahapan Pembelajaran',
     lockedStageHint: 'Selesaikan level sebelumnya terlebih dahulu agar level ini terbuka',
     guestCardTitle: 'Masuk / Daftar untuk Memulai',
     guestCardDescription:
-      'Simpan progres 4 level belajar masa nifas, hasil skrining PASS, nilai post-test, dan foto momen belajar Bunda.',
+      'Simpan progres 3 level belajar masa nifas, hasil skrining EPDS, nilai post-test, dan foto momen belajar Bunda.',
     guestCardButton: 'Masuk / Daftar Akun',
   },
   modulesSection: {

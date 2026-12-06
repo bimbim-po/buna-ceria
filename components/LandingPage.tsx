@@ -270,9 +270,9 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Right Column: Foto Ibu Hamil di Sofa (Utuh, Menyatu Halus dengan Latar Pink & Elemen Dekoratif Rapi) */}
+            {/* Right Column: Ilustrasi Hero Ibu & Bayi */}
             <div className="relative flex justify-center lg:col-span-7 lg:justify-end">
-              <div className="relative w-full max-w-[540px] sm:max-w-[600px] lg:max-w-[680px] xl:max-w-[740px] px-2 sm:px-4 py-2 transition-transform duration-500 hover:scale-[1.01]">
+              <div className="relative w-full max-w-[440px] sm:max-w-[500px] lg:max-w-[540px] px-2 sm:px-4 py-2 transition-transform duration-500 hover:scale-[1.01]">
                 {/* Ambient Soft Pink & Sage Glow di Belakang Subjek agar Menyatu Sempurna */}
                 <div
                   aria-hidden="true"
@@ -301,11 +301,11 @@ export function LandingPage() {
 
                 <Image
                   src="/hero-landing-reference.webp"
-                  alt="Ibu hamil Buna Ceria tersenyum tenang memegang perut di sofa"
-                  width={1200}
-                  height={896}
+                  alt="Ibu masa nifas memeluk buah hati dengan hangat — Buna Ceria"
+                  width={960}
+                  height={960}
                   priority
-                  className="hero-image-blend h-auto w-full object-contain object-center select-none"
+                  className="h-auto w-full object-contain object-center select-none"
                 />
               </div>
             </div>
@@ -560,7 +560,7 @@ export function LandingPage() {
                 <CheckCircle2 className="h-5 w-5" strokeWidth={1.8} />
               </span>
               <h3 className="mt-4 truncate font-sans text-sm sm:text-[15px] font-bold text-[#2A2D22] group-hover:text-[#8E9B5E] transition-colors">
-                Skrining PASS &amp; Kuis
+                Skrining EPDS &amp; Kuis
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#767A6E]">
                 Pre-Test awal dan Post-Test Tahap Akhir (Hari ke-7) untuk mengukur ketenangan dan pemahaman Bunda.

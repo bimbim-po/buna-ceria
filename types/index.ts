@@ -78,7 +78,7 @@ export interface QuizQuestion {
 }
 
 export interface AnxietyOption {
-  label: 'Tidak pernah' | 'Kadang-Kadang' | 'Sering' | 'Selalu';
+  label: string;
   value: 0 | 1 | 2 | 3;
 }
 
@@ -86,9 +86,14 @@ export interface AnxietyQuestion {
   id: string;
   order: number;
   statement: string;
+  options: AnxietyOption[];
 }
 
 export type AnxietySeverityLevel =
+  | 'tidak-berisiko'
+  | 'risiko-rendah'
+  | 'risiko-sedang'
+  | 'risiko-tinggi'
   | 'minimal'
   | 'ringan-sedang-bawah'
   | 'ringan-sedang-atas'

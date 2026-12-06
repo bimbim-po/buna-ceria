@@ -529,8 +529,8 @@ export function saveAnxietyAnswers(
     category: targetCategory,
     title:
       phase === 'posttest'
-        ? `Post-Test Skrining Kecemasan PASS (Hari ke-7)`
-        : `Pre-Test Skrining Kecemasan PASS`,
+        ? `Post-Test Skrining EPDS (Hari ke-7)`
+        : `Pre-Test Skrining EPDS`,
     score: totalScore,
     maxScore,
     percentage: Math.round((totalScore / maxScore) * 100),

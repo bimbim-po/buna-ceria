@@ -243,10 +243,10 @@ const UNIFIED_LEARNING_CARDS: UnifiedCard[] = [
   {
     id: 'kuis-evaluasi',
     orderNumber: '06',
-    title: 'Tahap Akhir (Hari ke-7): Post-Test PASS & Quiz',
+    title: 'Tahap Akhir (Hari ke-7): Post-Test EPDS & Quiz',
     category: 'Tahap Akhir • Hari ke-7',
     description:
-      'Post-Test Skrining Kecemasan PASS (31 pertanyaan) bersamaan dengan Quiz Pemahaman (20 pertanyaan). Hanya 1x pengerjaan.',
+      'Post-Test Skrining EPDS (10 pertanyaan) bersamaan dengan Quiz Pemahaman (20 pertanyaan). Hanya 1x pengerjaan.',
     badgeText: 'Hari ke-7',
     badgeBg: 'bg-[#FEF3C7]',
     badgeTextColor: 'text-[#B45309]',
@@ -255,13 +255,13 @@ const UNIFIED_LEARNING_CARDS: UnifiedCard[] = [
     imageSrc: '/modul-3d-5.webp',
     imageAlt: 'Ilustrasi Evaluasi Tahap Akhir Hari ke-7',
     type: 'quiz',
-    readingTime: 'PASS 31 + Quiz 20 Soal',
+    readingTime: 'EPDS 10 + Quiz 20 Soal',
     infoOverview:
-      'Terbuka pada Hari ke-7 setelah login pertama: mencakup Post-Test Skrining Kecemasan PASS (31 pertanyaan) dan Quiz Post-Test Pemahaman (20 pertanyaan dengan soal yang sama). Hanya dapat dikerjakan 1 kali.',
+      'Terbuka pada Hari ke-7 setelah login pertama: mencakup Post-Test Skrining EPDS (10 pertanyaan) dan Quiz Post-Test Pemahaman (20 pertanyaan dengan soal yang sama). Hanya dapat dikerjakan 1 kali.',
     infoKeyPoints: [
-      'Bagian 1: Post-Test Skrining Kecemasan PASS (31 pertanyaan)',
+      'Bagian 1: Post-Test Skrining EPDS (10 pertanyaan)',
       'Bagian 2: Materi pengingat + 20 soal Quiz Pemahaman masa nifas & ASI',
-      'Hanya dapat dikerjakan 1 kali dan hasilnya tercatat di Hasil Saya pada Dashboard',
+      'Hanya dapat dikerjakan 1 kali',
     ],
   },
 ];
@@ -484,13 +484,16 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                       <EditorialHeroBanner
                         bannerImageSrc="/hero-banner-beranda.webp"
                         bgText="BUNA CERIA"
+                        liveTitle="BUNA CERIA"
                         characterSrc="/hero-beranda-ibu.webp"
                         characterAlt="Ibu Masa Nifas Bahagia Buna Ceria"
-                        bgGradientClass="bg-gradient-to-r from-[#4E1E2F] via-[#66283F] to-[#4E1E2F]"
-                        shadowClass="shadow-[0_8px_24px_rgba(78,30,47,0.08),0_2px_6px_rgba(0,0,0,0.03)]"
-                        accentColor="#8E3556"
+                        bgGradientClass="bg-gradient-to-r from-[#9E3131] via-[#C44242] to-[#9E3131]"
+                        shadowClass="shadow-[0_8px_24px_rgba(122,36,36,0.12),0_2px_6px_rgba(0,0,0,0.04)]"
+                        accentColor="#B83838"
+                        subtitleColor="#FFF1D9"
+                        subtitleTextShadow="0 1px 3px rgba(55, 25, 10, 0.85), 0 2px 8px rgba(40, 15, 5, 0.55)"
                         leftBadge={{
-                          icon: <Sparkles className="h-3 w-3 text-pink-200" />,
+                          icon: <Sparkles className="h-3 w-3 text-amber-100" />,
                           label: 'WebApp Buna Ceria',
                         }}
                         showLiveSubtitle={true}
@@ -503,12 +506,12 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                         }, lanjutkan perjalanan nifas yang tenang, nyaman dan terarah`}
                         actionButton={{
                           label: isPretestCompleted
-                            ? 'Buka Hasil Saya'
+                            ? 'Mulai Belajar'
                             : 'Kerjakan Pre-Test',
                           onClick: () => {
                             if (!session) openLoginDialog();
                             else if (isPretestCompleted) {
-                              handleSelectSection('hasil');
+                              handleSelectSection('materi');
                             } else {
                               openAnxietyDialog('pretest');
                             }
@@ -522,7 +525,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                           <FeelingSelector />
                         </div>
 
-                        {/* Status Pre-Test Awal (PASS 31 Pertanyaan & Pemahaman 20 Pertanyaan — 1x Pengerjaan) */}
+                        {/* Status Pre-Test Awal (EPDS 10 Pertanyaan & Pemahaman 20 Pertanyaan — Hasil Awal Disembunyikan) */}
                         <div
                           data-tour-id="tour-pretest-card"
                           className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[20px] border border-[#F5DCE4] bg-white px-4 py-4 sm:px-5"
@@ -534,12 +537,12 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                             <div>
                               <h3 className="font-heading text-sm sm:text-base font-bold text-[#2A2D22]">
                                 {isPretestCompleted
-                                  ? `Pre-Test Awal Selesai: PASS ${progress?.initialPretestAnxiety?.totalScore}/${progress?.initialPretestAnxiety?.maxScore} • Pemahaman ${progress?.initialPretestQuiz?.score}/${progress?.initialPretestQuiz?.maxScore} Soal`
-                                  : 'Pre-Test Awal: Skrining PASS (31 Pertanyaan) & Tes Pemahaman (20 Pertanyaan)'}
+                                  ? 'Pre-Test Awal Sudah Selesai & Tersimpan'
+                                  : 'Pre-Test Awal: Skrining EPDS (10 Pertanyaan) & Tes Pemahaman (20 Pertanyaan)'}
                               </h3>
                               <p className="text-xs text-[#6E6A6C] mt-0.5">
                                 {isPretestCompleted
-                                  ? 'Pre-Test hanya dapat dikerjakan 1 kali. Lihat analisis lengkapnya pada menu Hasil Saya.'
+                                  ? 'Pre-Test hanya dapat dikerjakan 1 kali dan jawaban awal telah terekam. Silakan lanjutkan mempelajari materi Level 1–3.'
                                   : 'Kerjakan Pre-Test awal (1 kali pengerjaan) sebelum memulai pembelajaran.'}
                               </p>
                             </div>
@@ -549,14 +552,14 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                             type="button"
                             onClick={() => {
                               if (!session) openLoginDialog();
-                              else if (isPretestCompleted) handleSelectSection('hasil');
+                              else if (isPretestCompleted) handleSelectSection('materi');
                               else openAnxietyDialog('pretest');
                             }}
                             className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-stretch sm:self-auto rounded-full bg-[#C84B71] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B23B60] active:scale-[0.98] cursor-pointer"
                           >
                             <span>
                               {isPretestCompleted
-                                ? 'Buka Menu Hasil Saya'
+                                ? 'Mulai Belajar'
                                 : 'Mulai Pre-Test Awal'}
                             </span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -634,7 +637,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                             {
                               id: 'hasil',
                               title: 'Hasil Saya',
-                              desc: 'Lihat skor PASS, Pre-Test, Post-Test & progres Bunda.',
+                              desc: 'Lihat skor EPDS, Post-Test & progres Bunda.',
                               meta: 'Rapor Evaluasi',
                               img: '/modul-3d-6.webp',
                               tint: 'bg-[#F1F4E6]',
@@ -808,10 +811,10 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                                   id="tahap-akhir-hari-7-heading"
                                   className="font-heading text-base sm:text-lg font-bold text-[#2A2D22]"
                                 >
-                                  Tahap Akhir (Hari ke-7): Post-Test Tingkat Kecemasan PASS (31 Pertanyaan) &amp; Quiz Pemahaman (20 Pertanyaan)
+                                  Tahap Akhir (Hari ke-7): Post-Test Skrining EPDS (10 Pertanyaan) &amp; Quiz Pemahaman (20 Pertanyaan)
                                 </h3>
                                 <p className="mt-1 text-xs sm:text-sm text-[#5F5B5D] max-w-3xl leading-relaxed">
-                                  Pada tahap akhir (Hari ke-7), bagian Quiz Pemahaman (20 pertanyaan) dikerjakan bersamaan dengan Post-Test Tingkat Kecemasan PASS (31 pertanyaan). Evaluasi ini hanya dapat dikerjakan 1 kali dan hasilnya tercatat di halaman menu Hasil Saya.
+                                  Pada tahap akhir (Hari ke-7), bagian Quiz Pemahaman (20 pertanyaan) dikerjakan bersamaan dengan Post-Test Skrining EPDS (10 pertanyaan). Evaluasi ini hanya dapat dikerjakan 1 kali dan hasilnya tercatat di halaman menu Hasil Saya.
                                 </p>
                               </div>
                             </div>

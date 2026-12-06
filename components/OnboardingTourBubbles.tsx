@@ -26,7 +26,7 @@ const TOUR_STEPS: TourStep[] = [
     badge: 'Langkah 1 dari 7 • Mulai dari Sini',
     title: '1. Kerjakan Pre-Test Awal (1x)',
     description:
-      'Halo Bunda, selamat datang di Buna Ceria! 🥰 Langkah pertama: kerjakan Pre-Test Awal (31 pernyataan PASS & 20 soal pemahaman) untuk mengenali kondisi awal Bunda sebelum memulai materi.',
+      'Halo Bunda, selamat datang di Buna Ceria! 🥰 Langkah pertama: kerjakan Pre-Test Awal (10 pertanyaan EPDS & 20 soal pemahaman) sebelum memulai materi.',
     iconName: 'beranda',
   },
   {
@@ -92,7 +92,7 @@ const TOUR_STEPS: TourStep[] = [
     badge: 'Langkah 7 dari 7 • Rapor & Evaluasi',
     title: '7. Pantau Hasil Saya & Post-Test Hari ke-7',
     description:
-      'Pantau skor Pre-Test, progres belajar, serta kerjakan Post-Test Akhir pada Hari ke-7 di menu Hasil Saya. Yuk, kita mulai dari Langkah Pertama sekarang!',
+      'Pantau progres belajar serta kerjakan Post-Test Akhir pada Hari ke-7 di menu Hasil Saya. Yuk, kita mulai dari Langkah Pertama sekarang!',
     iconName: 'hasil',
   },
 ];

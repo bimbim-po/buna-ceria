@@ -1,193 +1,166 @@
 import { AnxietyOption, AnxietyQuestion, AnxietySeverityLevel } from '@/types';
 
-// Skala 4 pilihan dengan nilai 0 sampai 3 sesuai instrumen PASS Versi Indonesia
+// Skala default (kompatibilitas tipe jika diperlukan; setiap butir EPDS memiliki 4 opsi a–d sendiri)
 export const anxietyScaleOptions: AnxietyOption[] = [
-  { label: 'Tidak pernah', value: 0 },
-  { label: 'Kadang-Kadang', value: 1 },
+  { label: 'Seperti biasanya', value: 0 },
+  { label: 'Kadang-kadang', value: 1 },
   { label: 'Sering', value: 2 },
-  { label: 'Selalu', value: 3 },
+  { label: 'Hampir selalu', value: 3 },
 ];
 
 export const anxietyIntroTitle =
-  'Pretest-Posttest Skrining Kecemasan Menggunakan PASS';
+  'Skrining Edinburgh Postnatal Depression Scale (EPDS)';
 
 export const anxietyIntroSubtitle = 'Yuk, Kenali Perasaan Bunda! ❤️';
 
 export const anxietyIntroDescription =
-  'Selama masa nifas, Bunda mungkin mengalami berbagai perasaan, mulai dari bahagia, khawatir, hingga cemas. Melalui skrining ini, BUNA CERIA mengajak Bunda mengenali kondisi perasaan Bunda saat ini.';
+  'Selama masa nifas, Bunda mungkin mengalami berbagai perubahan perasaan. Melalui skrining Edinburgh Postnatal Depression Scale (EPDS) yang terdiri dari 10 pertanyaan berikut, BUNA CERIA mengajak Bunda mengenali kondisi perasaan Bunda saat ini.';
 
 export const anxietyInstructions: string[] = [
   'Bacalah setiap pernyataan dengan teliti.',
-  'Pilih jawaban yang paling sesuai dengan kondisi Bunda saat ini.',
-  'Jawablah pertanyaan dengan jujur.',
+  'Pilih satu jawaban (a, b, c, atau d) yang paling sesuai dengan perasaan Bunda saat ini.',
+  'Jawablah seluruh pertanyaan dengan jujur.',
   'Tidak ada jawaban benar atau salah.',
 ];
 
-// Informasi Penting wajib di setiap hasil di bagian bawah rekomendasi tindakan
 export const anxietyIntroDisclaimer =
-  'Hasil skrining ini merupakan gambaran awal kondisi kecemasan Bunda, bukan diagnosis medis. Jika Bunda mengalami keluhan yang mengganggu, silakan berkonsultasi dengan bidan atau tenaga kesehatan untuk mendapatkan pemeriksaan lebih lanjut. ❤️';
+  'Hasil skrining ini merupakan gambaran awal kondisi perasaan Bunda, bukan diagnosis medis. Jika Bunda mengalami keluhan yang mengganggu, silakan berkonsultasi dengan bidan atau tenaga kesehatan untuk mendapatkan pemeriksaan lebih lanjut. ❤️';
 
 export const passImportantNote = anxietyIntroDisclaimer;
 
-export const passCutOffValue = 26;
-export const passMaxScore = 93; // 31 pertanyaan x 3
+export const epdsMaxScore = 30; // 10 pertanyaan x 3
+export const passMaxScore = epdsMaxScore;
+export const passCutOffValue = 13; // >12 = Risiko tinggi depresi
 
-// 31 Pernyataan PASS Versi Indonesia (Perinatal Anxiety Screening Scale)
+// 10 Pernyataan Skrining Edinburgh Postnatal Depression Scale (EPDS)
+// Catatan skor standar EPDS:
+// - Nomor 1, 2, 4: a=0, b=1, c=2, d=3
+// - Nomor 3, 5, 6, 7, 8, 9, 10: a=3, b=2, c=1, d=0
 export const mockAnxietyQuestions: AnxietyQuestion[] = [
   {
-    id: 'pass-1',
+    id: 'epds-1',
     order: 1,
-    statement: 'Merasa terpisah seperti anda melihat diri sendiri di dalam sebuah film',
+    statement: 'Saya dapat tertawa dan melihat segi kelucuan hal-hal tertentu',
+    options: [
+      { label: 'Seperti biasanya', value: 0 },
+      { label: 'Sekarang tidak terlalu sering', value: 1 },
+      { label: 'Sekarang agak jarang', value: 2 },
+      { label: 'Tidak sama sekali', value: 3 },
+    ],
   },
   {
-    id: 'pass-2',
+    id: 'epds-2',
     order: 2,
-    statement: 'Kehilangan jejak waktu dan tidak ingat apa yang terjadi dalam suatu waktu',
+    statement:
+      'Saya menanti-nanti untuk melakukan sesuatu dengan penuh harapan',
+    options: [
+      { label: 'Hampir seperti biasanya', value: 0 },
+      { label: 'Agak berkurang dari biasanya', value: 1 },
+      { label: 'Jelas berkurang dari biasanya', value: 2 },
+      { label: 'Hampir tidak sama sekali', value: 3 },
+    ],
   },
   {
-    id: 'pass-3',
+    id: 'epds-3',
     order: 3,
-    statement: 'Kesulitan menyesuaikan diri dengan perubahan terkini',
+    statement:
+      'Saya menyalahkan diri sendiri jika ada sesuatu yang tidak berjalan dengan baik',
+    options: [
+      { label: 'Ya, hampir selalu', value: 3 },
+      { label: 'Ya, kadang-kadang', value: 2 },
+      { label: 'Tidak terlalu sering', value: 1 },
+      { label: 'Tidak, tidak pernah', value: 0 },
+    ],
   },
   {
-    id: 'pass-4',
+    id: 'epds-4',
     order: 4,
-    statement: 'Kecemasan menghalangi untuk bisa melakukan aktivitas',
+    statement: 'Saya merasa cemas atau khawatir tanpa alasan',
+    options: [
+      { label: 'Tidak, sama sekali', value: 0 },
+      { label: 'Hampir tidak pernah', value: 1 },
+      { label: 'Ya, kadang-kadang', value: 2 },
+      { label: 'Ya, amat sering', value: 3 },
+    ],
   },
   {
-    id: 'pass-5',
+    id: 'epds-5',
     order: 5,
-    statement: 'Berpikir cepat membuat sulit untuk berkonsentrasi',
+    statement: 'Saya merasa takut atau panik tanpa alasan',
+    options: [
+      { label: 'Ya, sering sekali', value: 3 },
+      { label: 'Ya, kadang-kadang', value: 2 },
+      { label: 'Tidak, tidak terlalu', value: 1 },
+      { label: 'Tidak, tidak pernah sama sekali', value: 0 },
+    ],
   },
   {
-    id: 'pass-6',
+    id: 'epds-6',
     order: 6,
-    statement: 'Perasaan takut kehilangan kendali',
+    statement: 'Banyak hal menjadi beban untuk saya',
+    options: [
+      {
+        label: 'Ya, seringkali saya sama sekali tidak dapat mengatasinya',
+        value: 3,
+      },
+      {
+        label: 'Ya, kadang saya tidak dapat mengatasi seperti biasanya',
+        value: 2,
+      },
+      {
+        label: 'Tidak, biasanya saya dapat mengatasinya dengan baik',
+        value: 1,
+      },
+      {
+        label:
+          'Tidak, saya dapat mengatasinya dengan baik seperti biasanya',
+        value: 0,
+      },
+    ],
   },
   {
-    id: 'pass-7',
+    id: 'epds-7',
     order: 7,
-    statement: 'Merasa panik',
+    statement: 'Saya merasa begitu sedih sampai sulit tidur',
+    options: [
+      { label: 'Ya, hampir selalu', value: 3 },
+      { label: 'Ya, kadang-kadang', value: 2 },
+      { label: 'Tidak, tidak sering', value: 1 },
+      { label: 'Tidak, tidak pernah', value: 0 },
+    ],
   },
   {
-    id: 'pass-8',
+    id: 'epds-8',
     order: 8,
-    statement: 'Merasa gelisah',
+    statement: 'Saya merasa sedih atau susah',
+    options: [
+      { label: 'Ya, hampir selalu', value: 3 },
+      { label: 'Ya, sering', value: 2 },
+      { label: 'Hanya sekali-sekali', value: 1 },
+      { label: 'Tidak pernah', value: 0 },
+    ],
   },
   {
-    id: 'pass-9',
+    id: 'epds-9',
     order: 9,
-    statement: 'Khawatir tentang bayi/kehamilan',
+    statement: 'Saya merasa sangat sedih sehingga saya menangis',
+    options: [
+      { label: 'Ya, hampir selalu', value: 3 },
+      { label: 'Ya, sering', value: 2 },
+      { label: 'Hanya sekali-kali', value: 1 },
+      { label: 'Tidak pernah', value: 0 },
+    ],
   },
   {
-    id: 'pass-10',
+    id: 'epds-10',
     order: 10,
-    statement: 'Takut pada bahaya yang akan datang pada bayi',
-  },
-  {
-    id: 'pass-11',
-    order: 11,
-    statement: 'Rasa takut bahwa sesuatu yang buruk akan terjadi',
-  },
-  {
-    id: 'pass-12',
-    order: 12,
-    statement: 'Khawatir dengan banyak hal',
-  },
-  {
-    id: 'pass-13',
-    order: 13,
-    statement: 'Khawatir tentang masa depan',
-  },
-  {
-    id: 'pass-14',
-    order: 14,
-    statement: 'Merasa kuwalahan',
-  },
-  {
-    id: 'pass-15',
-    order: 15,
-    statement: 'Sangat takut terhadap suatu hal, misalnya jarum, darah, kelahiran, rasa sakit, dll',
-  },
-  {
-    id: 'pass-16',
-    order: 16,
-    statement: 'Tiba-tiba merasa takut atau tidak nyaman yang ekstrim',
-  },
-  {
-    id: 'pass-17',
-    order: 17,
-    statement: 'Pikiran berulang-ulang yang sulit dihentikan atau dikendalikan',
-  },
-  {
-    id: 'pass-18',
-    order: 18,
-    statement: 'Kesulitan untuk tidur bahkan ketika saya memiliki kesempatan untuk tidur',
-  },
-  {
-    id: 'pass-19',
-    order: 19,
-    statement: 'Harus melakukan sesuatu dengan cara atau urutan tertentu',
-  },
-  {
-    id: 'pass-20',
-    order: 20,
-    statement: 'Menginginkan sesuatu hal menjadi sempurna',
-  },
-  {
-    id: 'pass-21',
-    order: 21,
-    statement: 'Perlu mengendalikan atau mengontrol banyak hal',
-  },
-  {
-    id: 'pass-22',
-    order: 22,
-    statement: 'Kesulitan berhenti memeriksa atau melakukan sesuatu berulang-ulang',
-  },
-  {
-    id: 'pass-23',
-    order: 23,
-    statement: 'Merasa gelisah atau mudah terkejut',
-  },
-  {
-    id: 'pass-24',
-    order: 24,
-    statement: 'Khawatir terhadap pikiran yang berulang-ulang',
-  },
-  {
-    id: 'pass-25',
-    order: 25,
-    statement: 'Merasa perlu ‘berjaga jaga’ atau waspada terhadap sesuatu hal',
-  },
-  {
-    id: 'pass-26',
-    order: 26,
-    statement: 'Kesal dengan kenangan, mimpi atau mimpi buruk yang berulang-ulang',
-  },
-  {
-    id: 'pass-27',
-    order: 27,
-    statement: 'Khawatir bahwa saya akan mempermalukan diri-sendiri di depan orang lain',
-  },
-  {
-    id: 'pass-28',
-    order: 28,
-    statement: 'Takut orang lain akan menilai saya secara negatif',
-  },
-  {
-    id: 'pass-29',
-    order: 29,
-    statement: 'Merasa sangat gelisah dalam keramaian',
-  },
-  {
-    id: 'pass-30',
-    order: 30,
-    statement: 'Menghindari kegiatan sosial karena saya cenderung gugup',
-  },
-  {
-    id: 'pass-31',
-    order: 31,
-    statement: 'Menghindari hal-hal yang menjadi perhatian saya',
+    statement: 'Pikiran untuk mencelakai diri sendiri sering muncul',
+    options: [
+      { label: 'Ya, agak sering', value: 3 },
+      { label: 'Kadang-kadang', value: 2 },
+      { label: 'Hampir tidak pernah', value: 1 },
+      { label: 'Tidak pernah', value: 0 },
+    ],
   },
 ];
 
@@ -202,119 +175,131 @@ export interface PassInterpretationItem {
   tableReferenceNote: string;
 }
 
-export const passInterpretations: Record<
-  'minimal' | 'ringan-sedang-bawah' | 'ringan-sedang-atas' | 'berat',
+// 4 Kategori EPDS (disimpan di database/backend untuk pencatatan klinis;
+// tampilan pengguna hanya menampilkan nilai akhir tanpa kriteria sesuai instruksi)
+export const epdsInterpretations: Record<
+  'tidak-berisiko' | 'risiko-rendah' | 'risiko-sedang' | 'risiko-tinggi',
   PassInterpretationItem
 > = {
-  minimal: {
-    level: 'minimal',
-    intervalLabel: '0-20',
-    heading: 'Skor 0-20 (Kecemasan Minimal atau Tanpa Gejala)',
-    categoryLabel: 'Gejala Kecemasan Minimal',
-    badgeSubLabel: 'Minimal / Tanpa Gejala',
+  'tidak-berisiko': {
+    level: 'tidak-berisiko',
+    intervalLabel: '0-4',
+    heading: 'Skor EPDS 0-4 (Tidak Ada Risiko Depresi)',
+    categoryLabel: 'Tidak ada risiko depresi',
+    badgeSubLabel: 'Skor 0-4',
     analysis:
-      'Bunda menunjukkan sedikit atau tidak ada gejala kecemasan yang teridentifikasi melalui skrining. Tetap jaga kesehatan fisik dan mental selama masa nifas.',
+      'Akumulasi nilai EPDS berada pada rentang 0-4 (tidak ada risiko depresi).',
     recommendation:
-      'Pertahankan kondisi positif dengan mendapatkan dukungan dari suami dan keluarga, menjaga waktu istirahat, serta tetap memperhatikan kesehatan diri.',
-    tableReferenceNote:
-      'Tidak menunjukkan gejala kecemasan yang bermakna. Tetap perhatikan perubahan perasaan dan kondisi emosional selama masa nifas.',
+      'Pertahankan kondisi positif dengan dukungan keluarga dan istirahat cukup.',
+    tableReferenceNote: 'Tidak ada risiko depresi bila akumulasi nilai EPDS 0-4.',
   },
-  'ringan-sedang-bawah': {
-    level: 'ringan-sedang-bawah',
-    intervalLabel: '21-25',
-    heading: 'Skor 21-25 (Kecemasan Ringan-Sedang)',
-    categoryLabel: 'Kecemasan Ringan-Sedang',
-    badgeSubLabel: 'Skor 21-25 (Di Bawah Cut-off 26)',
+  'risiko-rendah': {
+    level: 'risiko-rendah',
+    intervalLabel: '5-9',
+    heading: 'Skor EPDS 5-9 (Ada Risiko Rendah Depresi)',
+    categoryLabel: 'Ada risiko rendah depresi',
+    badgeSubLabel: 'Skor 5-9',
     analysis:
-      'Bunda menunjukkan adanya beberapa gejala kecemasan, seperti rasa khawatir, takut, atau gelisah. Kondisi ini mungkin membuat Bunda merasa kurang nyaman dalam menjalani aktivitas sehari-hari.',
+      'Akumulasi nilai EPDS berada pada rentang 5-9 (ada risiko rendah depresi).',
     recommendation:
-      'Luangkan waktu untuk relaksasi, kenali perasaan Bunda, dan jangan ragu untuk berbagi cerita dengan orang terdekat. Jika keluhan mulai mengganggu aktivitas sehari-hari, konsultasikan dengan bidan atau tenaga kesehatan.',
-    tableReferenceNote:
-      'Bunda mungkin merasa khawatir, takut, atau gelisah. Hasil skrining belum mencapai batas skor PASS yang menunjukkan risiko kecemasan lebih tinggi. Tetap perhatikan kondisi emosional dan perubahan perasaan Bunda.',
+      'Luangkan waktu beristirahat, kelola perasaan dengan tenang, dan berbagi cerita dengan pasangan.',
+    tableReferenceNote: 'Ada risiko rendah depresi bila akumulasi nilai EPDS 5-9.',
   },
-  'ringan-sedang-atas': {
-    level: 'ringan-sedang-atas',
-    intervalLabel: '26-41',
-    heading: 'Skor 26-41 (Kecemasan Ringan-Sedang)',
-    categoryLabel: 'Kecemasan Ringan-Sedang',
-    badgeSubLabel: 'Skor 26-41 (≥ Cut-off 26)',
+  'risiko-sedang': {
+    level: 'risiko-sedang',
+    intervalLabel: '10-12',
+    heading: 'Skor EPDS 10-12 (Ada Risiko Sedang Depresi)',
+    categoryLabel: 'Ada risiko sedang depresi',
+    badgeSubLabel: 'Skor 10-12',
     analysis:
-      'Bunda mungkin merasa cemas dan khawatir yang cukup mengganggu aktivitas sehari-hari, termasuk dalam merawat Si Kecil.',
+      'Akumulasi nilai EPDS berada pada rentang 10-12 (ada risiko sedang depresi).',
     recommendation:
-      'Bunda dianjurkan untuk berkonsultasi dengan bidan atau tenaga kesehatan agar dapat memperoleh dukungan yang sesuai. Jangan ragu untuk berbagi cerita dengan suami atau keluarga. Bunda tidak perlu menghadapi perasaan ini sendirian.',
-    tableReferenceNote:
-      'Bunda menunjukkan beberapa gejala kecemasan yang perlu mendapatkan perhatian lebih lanjut. Bunda dianjurkan berkonsultasi dengan bidan atau tenaga kesehatan untuk mendapatkan penilaian lebih lanjut.',
+      'Dianjurkan berkonsultasi dengan bidan atau tenaga kesehatan terdekat.',
+    tableReferenceNote: 'Ada risiko sedang depresi bila akumulasi nilai EPDS 10-12.',
   },
-  berat: {
-    level: 'berat',
-    intervalLabel: '42-93',
-    heading: 'Skor 42-93 (Kecemasan Berat)',
-    categoryLabel: 'Kecemasan Berat',
-    badgeSubLabel: 'Skor 42-93 (Perlu Pendampingan)',
+  'risiko-tinggi': {
+    level: 'risiko-tinggi',
+    intervalLabel: '>12',
+    heading: 'Skor EPDS >12 (Risiko Tinggi Depresi)',
+    categoryLabel: 'Risiko tinggi depresi',
+    badgeSubLabel: 'Skor >12',
     analysis:
-      'Bunda menunjukkan gejala kecemasan yang lebih berat dan mungkin memengaruhi kenyamanan serta aktivitas sehari-hari Bunda. Kondisi ini memerlukan perhatian dan pendampingan lebih lanjut.',
+      'Akumulasi nilai EPDS berada di atas 12 (risiko tinggi depresi).',
     recommendation:
-      'Disarankan untuk melakukan konsultasi dengan tenaga kesehatan profesional, seperti psikolog atau psikiater, guna mendapatkan pemeriksaan dan pendampingan lebih lanjut.',
-    tableReferenceNote:
-      'Bunda menunjukkan gejala kecemasan yang lebih berat dan mungkin mengganggu aktivitas sehari-hari. Bunda dianjurkan mendapatkan pendampingan dari tenaga kesehatan profesional.',
+      'Segera konsultasikan dengan tenaga kesehatan atau profesional untuk pendampingan lebih lanjut.',
+    tableReferenceNote: 'Risiko tinggi depresi bila akumulasi nilai EPDS >12.',
   },
 };
 
-export const passReferenceTable = [
-  passInterpretations.minimal,
-  passInterpretations['ringan-sedang-bawah'],
-  passInterpretations['ringan-sedang-atas'],
-  passInterpretations.berat,
-];
+export const passInterpretations = epdsInterpretations;
 
-export function evaluatePassScore(
+export function evaluateEpdsScore(
   totalScore: number,
-  maxScore: number = passMaxScore
+  maxScore: number = epdsMaxScore
 ): PassInterpretationItem {
-  // Jika data lama memiliki maxScore <= 21 (versi 7 soal lama), petakan secara proporsional
+  // Jika data lama masih menggunakan skala lama (maxScore > 30), konversi proporsional ke skala 30
   const normalizedScore =
-    maxScore <= 21 ? Math.round((totalScore / Math.max(1, maxScore)) * passMaxScore) : totalScore;
+    maxScore > epdsMaxScore
+      ? Math.round((totalScore / Math.max(1, maxScore)) * epdsMaxScore)
+      : totalScore;
 
-  if (normalizedScore <= 20) {
-    return passInterpretations.minimal;
+  if (normalizedScore <= 4) {
+    return epdsInterpretations['tidak-berisiko'];
   }
-  if (normalizedScore <= 25) {
-    return passInterpretations['ringan-sedang-bawah'];
+  if (normalizedScore <= 9) {
+    return epdsInterpretations['risiko-rendah'];
   }
-  if (normalizedScore <= 41) {
-    return passInterpretations['ringan-sedang-atas'];
+  if (normalizedScore <= 12) {
+    return epdsInterpretations['risiko-sedang'];
   }
-  return passInterpretations.berat;
+  return epdsInterpretations['risiko-tinggi'];
 }
 
-// Kompatibilitas mundur dengan komponen lama jika dipanggil
+export const evaluatePassScore = evaluateEpdsScore;
+
 export const anxietyClosingMessages = {
+  'tidak-berisiko': {
+    title: epdsInterpretations['tidak-berisiko'].heading,
+    message: epdsInterpretations['tidak-berisiko'].analysis,
+  },
+  'risiko-rendah': {
+    title: epdsInterpretations['risiko-rendah'].heading,
+    message: epdsInterpretations['risiko-rendah'].analysis,
+  },
+  'risiko-sedang': {
+    title: epdsInterpretations['risiko-sedang'].heading,
+    message: epdsInterpretations['risiko-sedang'].analysis,
+  },
+  'risiko-tinggi': {
+    title: epdsInterpretations['risiko-tinggi'].heading,
+    message: epdsInterpretations['risiko-tinggi'].analysis,
+  },
   minimal: {
-    title: passInterpretations.minimal.heading,
-    message: passInterpretations.minimal.analysis,
+    title: epdsInterpretations['tidak-berisiko'].heading,
+    message: epdsInterpretations['tidak-berisiko'].analysis,
   },
   'ringan-sedang-bawah': {
-    title: passInterpretations['ringan-sedang-bawah'].heading,
-    message: passInterpretations['ringan-sedang-bawah'].analysis,
+    title: epdsInterpretations['risiko-rendah'].heading,
+    message: epdsInterpretations['risiko-rendah'].analysis,
   },
   'ringan-sedang-atas': {
-    title: passInterpretations['ringan-sedang-atas'].heading,
-    message: passInterpretations['ringan-sedang-atas'].analysis,
+    title: epdsInterpretations['risiko-sedang'].heading,
+    message: epdsInterpretations['risiko-sedang'].analysis,
   },
   berat: {
-    title: passInterpretations.berat.heading,
-    message: passInterpretations.berat.analysis,
+    title: epdsInterpretations['risiko-tinggi'].heading,
+    message: epdsInterpretations['risiko-tinggi'].analysis,
   },
   rendah: {
-    title: passInterpretations.minimal.heading,
-    message: passInterpretations.minimal.analysis,
+    title: epdsInterpretations['tidak-berisiko'].heading,
+    message: epdsInterpretations['tidak-berisiko'].analysis,
   },
   sedang: {
-    title: passInterpretations['ringan-sedang-bawah'].heading,
-    message: passInterpretations['ringan-sedang-bawah'].analysis,
+    title: epdsInterpretations['risiko-rendah'].heading,
+    message: epdsInterpretations['risiko-rendah'].analysis,
   },
   tinggi: {
-    title: passInterpretations.berat.heading,
-    message: passInterpretations.berat.analysis,
+    title: epdsInterpretations['risiko-tinggi'].heading,
+    message: epdsInterpretations['risiko-tinggi'].analysis,
   },
 };

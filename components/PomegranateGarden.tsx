@@ -873,10 +873,10 @@ export function PomegranateGarden() {
               </div>
 
               <h3 className="font-heading text-base sm:text-lg font-bold text-[#2A2D22]">
-                Post-Test Tingkat Kecemasan PASS (31 Soal) &amp; Quiz Pemahaman (20 Soal)
+                Post-Test Skrining EPDS (10 Soal) &amp; Quiz Pemahaman (20 Soal)
               </h3>
               <p className="text-xs sm:text-[13px] text-[#5F5B5D] max-w-2xl mt-1 leading-relaxed">
-                Pada tahap akhir (Hari ke-7 setelah login pertama), Bunda mengerjakan Post-Test Skrining Kecemasan PASS (31 pertanyaan) bersamaan dengan Quiz Post-Test Pemahaman (20 pertanyaan dengan soal yang sama). Evaluasi akhir ini hanya dapat dikerjakan 1 kali.
+                Pada tahap akhir (Hari ke-7 setelah login pertama), Bunda mengerjakan Post-Test Skrining EPDS (10 pertanyaan) bersamaan dengan Quiz Post-Test Pemahaman (20 pertanyaan dengan soal yang sama). Evaluasi akhir ini hanya dapat dikerjakan 1 kali.
               </p>
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 px-3 py-1 text-[11.5px] font-bold text-emerald-800">

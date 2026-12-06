@@ -742,10 +742,10 @@ export function StagePanel() {
                 )}
               </div>
               <h4 className="font-heading text-base sm:text-lg font-bold text-[#2A2D22]">
-                Post-Test Tingkat Kecemasan PASS (31 Pertanyaan) &amp; Quiz Pemahaman (20 Pertanyaan)
+                Post-Test Skrining EPDS (10 Pertanyaan) &amp; Quiz Pemahaman (20 Pertanyaan)
               </h4>
               <p className="mt-1 text-xs sm:text-sm text-[#5F5B5D]">
-                Pada tahap akhir (Hari ke-7), Bunda mengerjakan Post-Test Skrining Kecemasan PASS beserta 20 soal Quiz Pemahaman (hanya dapat dikerjakan 1 kali).
+                Pada tahap akhir (Hari ke-7), Bunda mengerjakan Post-Test Skrining EPDS (10 pertanyaan) beserta 20 soal Quiz Pemahaman (hanya dapat dikerjakan 1 kali).
               </p>
             </div>
           </div>
