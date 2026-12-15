@@ -685,7 +685,7 @@ export function StagePanel() {
               Level 3 &bull; Bunga Delima
             </span>
             <h4 className="font-heading text-lg sm:text-xl font-bold text-[#2A2D22]">
-              Kebun Bunga Delima Buna Ceria
+              Kebun Bunga Delima Bina Petta
             </h4>
             <p className="mt-1 text-xs sm:text-sm text-[#5F5B5D] max-w-2xl">
               Tumbuhkan benih menjadi Bunga Delima mekar sempurna melalui kegiatan menonton video edukasi, mendengarkan audio relaksasi, dan bermain game tebak gambar kecukupan ASI.

@@ -499,7 +499,7 @@ export function SelfieStudio() {
     // 5. Trigger Download File PNG
     const finalUrl = canvas.toDataURL('image/png');
     const link = document.createElement('a');
-    const safeFileName = (customUserName || 'buna-ceria')
+    const safeFileName = (customUserName || 'bina-petta')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-');
     link.download = `foto-selfie-${frameOrientation}-${safeFileName}.png`;
@@ -540,7 +540,7 @@ export function SelfieStudio() {
             <p className="mt-1.5 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#6E6A6C]">
               Pilih orientasi bingkai <strong>Portrait (HP)</strong> atau{' '}
               <strong>Landscape (Full Layar)</strong> dengan bingkai khusus{' '}
-              <em>BUNA CERIA — Momen Bahagia Lahirnya Si Buah Hati</em>, atur
+              <em>BINA PETTA — Momen Bahagia Lahirnya Si Buah Hati</em>, atur
               petunjuk gaya siluet serta nama, lalu unduh fotonya.
             </p>
           </div>
@@ -851,7 +851,7 @@ export function SelfieStudio() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={activeGeom.frameWebp}
-            alt={`Bingkai foto ${frameOrientation} Buna Ceria`}
+            alt={`Bingkai foto ${frameOrientation} Bina Petta`}
             className="pointer-events-none absolute inset-0 z-20 h-full w-full object-fill select-none"
           />
 

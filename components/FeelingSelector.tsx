@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import {
   BatteryLow,
-  ClipboardCheck,
+  BookOpen,
   CloudRain,
   Heart,
   Moon,
@@ -41,7 +41,7 @@ export function FeelingSelector() {
   const {
     session,
     openLoginDialog,
-    openAnxietyDialog,
+    openModuleReader,
   } = useApp();
   const topics = getFeelingTopics();
   const [selectedId, setSelectedId] = useState<FeelingTopic['id']>(
@@ -51,12 +51,14 @@ export function FeelingSelector() {
   const activeTopic =
     topics.find((t) => t.id === selectedId) ?? topics[0];
 
-  const handleOpenAnxietyCheck = () => {
+  const handleOpenRecommendedModule = () => {
     if (!session) {
       openLoginDialog();
       return;
     }
-    openAnxietyDialog();
+    if (activeTopic?.recommendedModuleId) {
+      openModuleReader(activeTopic.recommendedModuleId);
+    }
   };
 
   const visual = TOPIC_VISUAL_MAP[activeTopic?.id ?? 'keluarga'] ?? TOPIC_VISUAL_MAP.keluarga;
@@ -156,18 +158,21 @@ export function FeelingSelector() {
                 </div>
               </div>
 
-              {/* Bagian Bawah: Aksi Tenang Kuesioner Kecemasan */}
+              {/* Bagian Bawah: Rekomendasi Modul Bacaan */}
               <div className="mt-5 flex flex-col gap-3 border-t border-[#F4E4EA] pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="text-xs text-[#767A6E]">
-                  Ingin mengenali kondisi emosi lebih dalam?
+                  Rekomendasi bacaan:{' '}
+                  <span className="font-semibold text-[#2A2D22]">
+                    {activeTopic.recommendedModuleLabel}
+                  </span>
                 </div>
 
                 <button
                   type="button"
-                  onClick={handleOpenAnxietyCheck}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 self-start sm:self-auto rounded-full bg-[#C84B71] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#B23B60] active:scale-[0.98] cursor-pointer"
+                  onClick={handleOpenRecommendedModule}
+                  className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 self-start sm:self-auto rounded-full bg-[#C84B71] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#B23B60] active:scale-[0.98] cursor-pointer"
                 >
-                  <ClipboardCheck className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  <BookOpen className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>{uiContent.feelingsSection.checkAnxietyButton}</span>
                 </button>
               </div>

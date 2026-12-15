@@ -241,7 +241,7 @@ export function LoginDialog() {
               <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
 
-            {/* Layar Loading Animasi Logo Buna Ceria */}
+            {/* Layar Loading Animasi Logo Bina Petta */}
             {isLoading && (
               <div className="absolute inset-0 z-30 flex flex-col items-center justify-center rounded-[28px] bg-white/95 backdrop-blur-xs p-6 text-center">
                 <motion.div
@@ -258,14 +258,14 @@ export function LoginDialog() {
                 >
                   <Image
                     src="/logo.png"
-                    alt="Logo Buna Ceria"
+                    alt="Logo Bina Petta"
                     width={56}
                     height={56}
                     className="h-12 w-12 object-contain"
                   />
                 </motion.div>
                 <p className="mt-4 font-heading text-lg font-bold text-[#2A2D22]">
-                  Buna Ceria
+                  Bina Petta
                 </p>
                 <p className="mt-1 text-xs text-[#6E6A6C]">
                   Menyiapkan ruang belajar masa nifas Bunda...
@@ -293,10 +293,10 @@ export function LoginDialog() {
                     ? 'Daftar Akun WebApp'
                     : mode === 'admin'
                     ? 'Login Khusus Admin'
-                    : 'Masuk ke Buna Ceria'}
+                    : 'Masuk ke Bina Petta'}
                 </h2>
                 <p id="login-dialog-desc" className="text-xs text-[#6E6A6C]">
-                  WebApp Edukasi Masa Nifas Buna Ceria
+                  WebApp Edukasi Masa Nifas Bina Petta
                 </p>
               </div>
             </div>
@@ -415,7 +415,7 @@ export function LoginDialog() {
                   <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-[#2C5E43]">
                     <span className="shrink-0 font-bold">📲</span>
                     <span>
-                      Sistem Buna Ceria akan mengirimkan notifikasi pengingat via WhatsApp di <strong>hari ke-7</strong> agar Bunda tidak lupa mengerjakan Post-Test Tingkat Kecemasan.
+                      Sistem Bina Petta akan mengirimkan notifikasi pengingat via WhatsApp di <strong>hari ke-7</strong> agar Bunda tidak lupa mengerjakan Post-Test Tingkat Kecemasan.
                     </span>
                   </p>
                 </div>
@@ -520,8 +520,8 @@ export function LoginDialog() {
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder={
                       mode === 'admin'
-                        ? 'admin@bunaceria.id'
-                        : 'Contoh: nadia@bunaceria.id'
+                        ? 'admin@binapetta.id'
+                        : 'Contoh: nadia@binapetta.id'
                     }
                     required
                     className="mt-1 w-full rounded-xl border border-[#ECE7F2] bg-[#FAF8FC] px-3.5 py-2.5 text-sm text-[#2A2D22] focus:border-[#C84B71] focus:bg-white outline-none"

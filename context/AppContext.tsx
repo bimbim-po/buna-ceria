@@ -58,7 +58,7 @@ interface AppContextValue {
   lockedNotice: string | null;
   dataVersion: number;
   refreshData: () => void;
-  completeOnboardingTour: (openPretestAfter?: boolean) => void;
+  completeOnboardingTour: () => void;
   setAppMode: (mode: AppMode) => void;
   setActiveSection: (section: string) => void;
   enterWebApp: (targetSection?: string) => void;
@@ -154,7 +154,7 @@ export function AppProvider({
 
   const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
   const [isAnxietyDialogOpen, setIsAnxietyDialogOpen] = useState(false);
-  const [anxietyDialogPhase, setAnxietyDialogPhase] = useState<'pretest' | 'posttest'>('pretest');
+  const [anxietyDialogPhase, setAnxietyDialogPhase] = useState<'pretest' | 'posttest'>('posttest');
   const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
   const [pendingModuleId, setPendingModuleId] = useState<string | null>(null);
   const [pendingTargetSection, setPendingTargetSection] = useState<string | null>(
@@ -163,15 +163,11 @@ export function AppProvider({
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
   const [dataVersion, setDataVersion] = useState(0);
   const lockedTimerRef = useRef<number | null>(null);
-  const anxietyPopupTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
       if (lockedTimerRef.current !== null) {
         window.clearTimeout(lockedTimerRef.current);
-      }
-      if (anxietyPopupTimerRef.current !== null) {
-        window.clearTimeout(anxietyPopupTimerRef.current);
       }
     };
   }, []);
@@ -264,7 +260,7 @@ export function AppProvider({
     setIsAnxietyDialogOpen(false);
   }, []);
 
-  const openAnxietyDialog = useCallback((phase: 'pretest' | 'posttest' = 'pretest') => {
+  const openAnxietyDialog = useCallback((phase: 'pretest' | 'posttest' = 'posttest') => {
     setAnxietyDialogPhase(phase);
     setIsAnxietyDialogOpen(true);
   }, []);
@@ -298,27 +294,6 @@ export function AppProvider({
           setActiveSection('materi');
         }
         setPendingModuleId(null);
-      }
-
-      // Sesuai User Flow:
-      // Untuk akun yang baru dibuat pada login pertama kali (userProgress.showOnboardingTour === true),
-      // tampilkan bubble petunjuk alur webapp terlebih dahulu sebelum popup Pre-Test.
-      const isInitialPretestComplete = Boolean(
-        userProgress.initialPretestAnxiety && userProgress.initialPretestQuiz
-      );
-      if (anxietyPopupTimerRef.current !== null) {
-        window.clearTimeout(anxietyPopupTimerRef.current);
-      }
-      if (
-        newSession.role !== 'admin' &&
-        !isInitialPretestComplete &&
-        !userProgress.showOnboardingTour
-      ) {
-        anxietyPopupTimerRef.current = window.setTimeout(() => {
-          setAnxietyDialogPhase('pretest');
-          setIsAnxietyDialogOpen(true);
-          anxietyPopupTimerRef.current = null;
-        }, 850);
       }
 
       if (typeof window !== 'undefined') {
@@ -377,10 +352,6 @@ export function AppProvider({
   );
 
   const handleLogout = useCallback(() => {
-    if (anxietyPopupTimerRef.current !== null) {
-      window.clearTimeout(anxietyPopupTimerRef.current);
-      anxietyPopupTimerRef.current = null;
-    }
     apiLogout();
     setSession(null);
     setProgress(null);
@@ -393,7 +364,7 @@ export function AppProvider({
   const handleSubmitAnxiety = useCallback(
     (
       answers: Record<string, 0 | 1 | 2 | 3>,
-      phase: 'pretest' | 'posttest' = 'pretest'
+      phase: 'pretest' | 'posttest' = 'posttest'
     ) => {
       if (!session) return null;
       const saved = apiSaveAnxietyAnswers(session.id, answers, phase);
@@ -563,23 +534,11 @@ export function AppProvider({
       progress?.showOnboardingTour
   );
 
-  const completeOnboardingTour = useCallback(
-    (openPretestAfter: boolean = false) => {
-      if (!session) return;
-      const updated = apiCompleteOnboardingTour(session.id);
-      setProgress(updated);
-      if (openPretestAfter) {
-        const isInitialPretestComplete = Boolean(
-          updated.initialPretestAnxiety && updated.initialPretestQuiz
-        );
-        if (!isInitialPretestComplete) {
-          setAnxietyDialogPhase('pretest');
-          setIsAnxietyDialogOpen(true);
-        }
-      }
-    },
-    [session]
-  );
+  const completeOnboardingTour = useCallback(() => {
+    if (!session) return;
+    const updated = apiCompleteOnboardingTour(session.id);
+    setProgress(updated);
+  }, [session]);
 
   const value = useMemo<AppContextValue>(
     () => ({

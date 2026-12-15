@@ -19,34 +19,23 @@ interface TourStep {
 
 const TOUR_STEPS: TourStep[] = [
   {
-    id: 'step-pretest',
-    targetTourId: 'tour-pretest-card',
-    section: 'beranda',
-    stepNumber: 1,
-    badge: 'Langkah 1 dari 7 • Mulai dari Sini',
-    title: '1. Kerjakan Pre-Test Awal (1x)',
-    description:
-      'Halo Bunda, selamat datang di Buna Ceria! 🥰 Langkah pertama: kerjakan Pre-Test Awal (10 pertanyaan EPDS & 20 soal pemahaman) sebelum memulai materi.',
-    iconName: 'beranda',
-  },
-  {
     id: 'step-feeling',
     targetTourId: 'tour-feeling-selector',
     section: 'beranda',
-    stepNumber: 2,
-    badge: 'Langkah 2 dari 7 • Sapa Perasaan',
-    title: '2. Pilih Perasaan & Baca Saran Praktis',
+    stepNumber: 1,
+    badge: 'Langkah 1 dari 6 • Mulai dari Sini',
+    title: '1. Pilih Perasaan & Baca Saran Praktis',
     description:
-      'Pilih topik perasaan yang sedang Bunda alami hari ini untuk mendapatkan saran singkat yang menenangkan serta rekomendasi modul bacaan.',
+      'Halo Bunda, selamat datang di Bina Petta! 🥰 Pilih topik perasaan yang sedang Bunda alami hari ini untuk mendapatkan saran singkat yang menenangkan serta rekomendasi modul bacaan.',
     iconName: 'beranda',
   },
   {
     id: 'step-calendar',
     targetTourId: 'tour-mood-calendar',
     section: 'beranda',
-    stepNumber: 3,
-    badge: 'Langkah 3 dari 7 • Jurnal Emosi',
-    title: '3. Catat Kalender Emot Harian',
+    stepNumber: 2,
+    badge: 'Langkah 2 dari 6 • Jurnal Emosi',
+    title: '2. Catat Kalender Emot Harian',
     description:
       'Sentuh salah satu dari 8 emotikon perasaan setiap harinya pada Kalender Emot Harian untuk merekam pola suasana hati Bunda selama masa nifas.',
     iconName: 'beranda',
@@ -55,9 +44,9 @@ const TOUR_STEPS: TourStep[] = [
     id: 'step-tracker',
     targetTourId: 'tour-stage-tracker',
     section: 'beranda',
-    stepNumber: 4,
-    badge: 'Langkah 4 dari 7 • 3 Level Belajar',
-    title: '4. Ikuti 3 Level Pembelajaran Bertahap',
+    stepNumber: 3,
+    badge: 'Langkah 3 dari 6 • 3 Level Belajar',
+    title: '3. Ikuti 3 Level Pembelajaran Bertahap',
     description:
       'Pelajari Level 1 (4 Modul Masa Nifas & ASI) secara berurutan, lanjutkan ke Level 2 (Refleksi Diri & Tips Menghadapi Kecemasan), hingga membuka Level 3 (Bunga Delima).',
     iconName: 'materi',
@@ -66,9 +55,9 @@ const TOUR_STEPS: TourStep[] = [
     id: 'step-delima',
     targetTourId: 'tour-shortcut-tips',
     section: 'beranda',
-    stepNumber: 5,
-    badge: 'Langkah 5 dari 7 • Kebun Bunga Delima',
-    title: '5. Siram Benih di Kebun Bunga Delima',
+    stepNumber: 4,
+    badge: 'Langkah 4 dari 6 • Kebun Bunga Delima',
+    title: '4. Siram Benih di Kebun Bunga Delima',
     description:
       'Kunjungi Kebun Bunga Delima untuk menonton video edukasi, mendengarkan audio relaksasi, dan bermain game tebak gambar ASI hingga Bunga Delima mekar sempurna (100 Poin)! 🌺',
     iconName: 'tips',
@@ -77,22 +66,22 @@ const TOUR_STEPS: TourStep[] = [
     id: 'step-selfie',
     targetTourId: 'tour-shortcut-selfie',
     section: 'beranda',
-    stepNumber: 6,
-    badge: 'Langkah 6 dari 7 • Dukungan Suami',
-    title: '6. Abadikan Momen di Take Selfie',
+    stepNumber: 5,
+    badge: 'Langkah 5 dari 6 • Dukungan Suami',
+    title: '5. Abadikan Momen di Take Selfie',
     description:
-      'Buka fitur Take Selfie untuk berfoto bersama pasangan menggunakan bingkai khusus masa nifas Buna Ceria yang dapat langsung disimpan ke galeri.',
+      'Buka fitur Take Selfie untuk berfoto bersama pasangan menggunakan bingkai khusus masa nifas Bina Petta yang dapat langsung disimpan ke galeri.',
     iconName: 'selfie',
   },
   {
     id: 'step-hasil',
     targetTourId: 'tour-shortcut-hasil',
     section: 'beranda',
-    stepNumber: 7,
-    badge: 'Langkah 7 dari 7 • Rapor & Evaluasi',
-    title: '7. Pantau Hasil Saya & Post-Test Hari ke-7',
+    stepNumber: 6,
+    badge: 'Langkah 6 dari 6 • Rapor & Evaluasi',
+    title: '6. Pantau Hasil Saya & Post-Test Hari ke-7',
     description:
-      'Pantau progres belajar serta kerjakan Post-Test Akhir pada Hari ke-7 di menu Hasil Saya. Yuk, kita mulai dari Langkah Pertama sekarang!',
+      'Pantau progres belajar serta kerjakan Post-Test Akhir pada Hari ke-7 di menu Hasil Saya. Selamat memulai perjalanan belajar di Bina Petta, Bunda!',
     iconName: 'hasil',
   },
 ];
@@ -244,7 +233,7 @@ export function OnboardingTourBubbles() {
       {/* Backdrop Gelap Lembut */}
       <div
         className="fixed inset-0 bg-[#2A1820]/50 backdrop-blur-[1.5px] transition-opacity duration-300"
-        onClick={() => completeOnboardingTour(true)}
+        onClick={() => completeOnboardingTour()}
         aria-hidden="true"
       />
 
@@ -310,7 +299,7 @@ export function OnboardingTourBubbles() {
 
             <button
               type="button"
-              onClick={() => completeOnboardingTour(true)}
+              onClick={() => completeOnboardingTour()}
               aria-label="Lewati petunjuk"
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#767A6E] hover:bg-gray-100 hover:text-[#2A2D22] transition-colors cursor-pointer"
             >
@@ -384,11 +373,11 @@ export function OnboardingTourBubbles() {
               ) : (
                 <button
                   type="button"
-                  onClick={() => completeOnboardingTour(true)}
+                  onClick={() => completeOnboardingTour()}
                   className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#56632A] to-[#6B7B36] px-4 text-xs font-bold text-white shadow-xs hover:opacity-95 transition-all cursor-pointer"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>Mulai Pre-Test</span>
+                  <span>Mulai Belajar</span>
                 </button>
               )}
             </div>

@@ -45,7 +45,7 @@ export const quizReminderMaterial = {
   ],
 };
 
-// 20 Soal Evaluasi Pemahaman (Pre-Test & Post-Test Materi Masa Nifas & Kecukupan ASI)
+// 20 Soal Evaluasi Pemahaman (Post-Test Materi Masa Nifas & Kecukupan ASI)
 export const mockQuizQuestions: QuizQuestion[] = [
   {
     id: 'quiz-1',

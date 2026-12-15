@@ -7,6 +7,7 @@ import {
   ChevronRight,
   X,
 } from 'lucide-react';
+import { getUserDayInfo } from '@/lib/api';
 import { useApp } from '@/context/AppContext';
 import { Menu3DIcon, Menu3DIconName } from '@/components/Menu3DIcon';
 
@@ -29,11 +30,31 @@ export function SidebarNav({
 }: SidebarNavProps) {
   const {
     session,
+    progress,
     openLoginDialog,
     openAnxietyDialog,
+    triggerLockedNotice,
     handleLogout,
     enterLandingPage,
   } = useApp();
+
+  const handlePosttestClick = () => {
+    if (onCloseMobile) onCloseMobile();
+    if (!session) {
+      openLoginDialog();
+      return;
+    }
+    const dayInfo = getUserDayInfo(session.id);
+    const isDone = Boolean(progress?.posttestAnxiety && progress?.posttestQuiz);
+    if (dayInfo.unlocked.posttestAnxiety || isDone) {
+      openAnxietyDialog('posttest');
+    } else {
+      onSelectSection('hasil');
+      triggerLockedNotice(
+        'Post-Test Evaluasi Akhir terbuka pada Hari ke-7 pembelajaran.'
+      );
+    }
+  };
 
   const menuItems: {
     id: Menu3DIconName;
@@ -60,7 +81,7 @@ export function SidebarNav({
 
   return (
     <aside
-      aria-label="Navigasi WebApp Buna Ceria"
+      aria-label="Navigasi WebApp Bina Petta"
       className={`flex min-h-full flex-col justify-between bg-white text-[#2A2D22] select-none transition-all duration-300 ${
         isMobileDrawer
           ? 'p-4 pb-24 rounded-none border-l border-[#F5DCE4]'
@@ -87,12 +108,12 @@ export function SidebarNav({
             className={`flex items-center gap-3 text-left cursor-pointer group ${
               isCollapsed ? 'justify-center' : 'min-w-0'
             }`}
-            title="Buna Ceria - Beranda"
+            title="Bina Petta - Beranda"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FDF2F5] border border-pink-100 p-1.5 transition-transform group-hover:scale-105 shadow-2xs">
               <Image
                 src="/logo.png"
-                alt="Buna Ceria"
+                alt="Bina Petta"
                 width={32}
                 height={32}
                 className="h-7 w-7 object-contain"
@@ -102,10 +123,10 @@ export function SidebarNav({
             {!isCollapsed && (
               <div className="min-w-0 transition-opacity duration-200">
                 <span className="block font-heading text-base font-bold leading-tight text-[#2A2D22] truncate">
-                  Buna Ceria
+                  Bina Petta
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#C84B71] truncate block">
-                  Buna Ceria App
+                  Bina Petta App
                 </span>
               </div>
             )}
@@ -223,17 +244,13 @@ export function SidebarNav({
             : 'space-y-1.5'
         }`}
       >
-        {/* Kuesioner Kecemasan */}
+        {/* Post-Test Evaluasi (Hari ke-7) */}
         {isCollapsed ? (
           <button
             type="button"
-            onClick={() => {
-              if (onCloseMobile) onCloseMobile();
-              if (!session) openLoginDialog();
-              else openAnxietyDialog();
-            }}
-            title="Kuesioner Kecemasan"
-            aria-label="Kuesioner Kecemasan"
+            onClick={handlePosttestClick}
+            title="Post-Test Evaluasi"
+            aria-label="Post-Test Evaluasi"
             className="flex h-10 w-10 items-center justify-center rounded-xl text-[#C84B71] hover:bg-[#FDF2F5] transition-colors cursor-pointer"
           >
             <Menu3DIcon name="kuesioner" className="h-6 w-6" />
@@ -241,18 +258,14 @@ export function SidebarNav({
         ) : (
           <button
             type="button"
-            onClick={() => {
-              if (onCloseMobile) onCloseMobile();
-              if (!session) openLoginDialog();
-              else openAnxietyDialog();
-            }}
+            onClick={handlePosttestClick}
             className="group flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-[13px] font-medium text-[#5E5A5C] hover:bg-[#FDF2F5] hover:text-[#C84B71] transition-colors cursor-pointer"
           >
             <Menu3DIcon
               name="kuesioner"
               className="h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
-            <span className="truncate">Kuesioner Kecemasan</span>
+            <span className="truncate">Post-Test Evaluasi</span>
           </button>
         )}
 

@@ -333,9 +333,6 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.id, progress]);
 
-  const isPretestCompleted = Boolean(
-    progress?.initialPretestAnxiety && progress?.initialPretestQuiz
-  );
   const isPosttestCompleted = Boolean(
     progress?.posttestAnxiety && progress?.posttestQuiz
   );
@@ -424,7 +421,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
         <LandingPage />
       ) : (
         /* =====================================================================
-           WEBAPP PEMBELAJARAN (BUNA CERIA)
+           WEBAPP PEMBELAJARAN (BINA PETTA)
            Sesuai Client Brief Items 11-24 & User Flow 1-10:
            - Beranda: Sapa perasaan + tips, Kuesioner Kecemasan, 4 Bulatan Level, & Tombol Cepat
            - Tahapan & Materi: 4 Level Bulatan & Garis Penghubung + Modul, Quiz, Refleksi, Hasil
@@ -480,13 +477,13 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                       {...viewTransitionProps}
                       className="space-y-8"
                     >
-                      {/* Editorial Hero Banner: Beranda Buna Ceria */}
+                      {/* Editorial Hero Banner: Beranda Bina Petta */}
                       <EditorialHeroBanner
                         bannerImageSrc="/hero-banner-beranda.webp"
-                        bgText="BUNA CERIA"
-                        liveTitle="BUNA CERIA"
+                        bgText="BINA PETTA"
+                        liveTitle="BINA PETTA"
                         characterSrc="/hero-beranda-ibu.webp"
-                        characterAlt="Ibu Masa Nifas Bahagia Buna Ceria"
+                        characterAlt="Ibu Masa Nifas Bahagia Bina Petta"
                         bgGradientClass="bg-gradient-to-r from-[#9E3131] via-[#C44242] to-[#9E3131]"
                         shadowClass="shadow-[0_8px_24px_rgba(122,36,36,0.12),0_2px_6px_rgba(0,0,0,0.04)]"
                         accentColor="#B83838"
@@ -494,7 +491,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                         subtitleTextShadow="0 1px 3px rgba(55, 25, 10, 0.85), 0 2px 8px rgba(40, 15, 5, 0.55)"
                         leftBadge={{
                           icon: <Sparkles className="h-3 w-3 text-amber-100" />,
-                          label: 'WebApp Buna Ceria',
+                          label: 'WebApp Bina Petta',
                         }}
                         showLiveSubtitle={true}
                         subtitle={`Selamat datang Ibu ${
@@ -505,65 +502,18 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                             : 'Nadia Pratiwi'
                         }, lanjutkan perjalanan nifas yang tenang, nyaman dan terarah`}
                         actionButton={{
-                          label: isPretestCompleted
-                            ? 'Mulai Belajar'
-                            : 'Kerjakan Pre-Test',
+                          label: 'Mulai Belajar',
                           onClick: () => {
                             if (!session) openLoginDialog();
-                            else if (isPretestCompleted) {
-                              handleSelectSection('materi');
-                            } else {
-                              openAnxietyDialog('pretest');
-                            }
+                            else handleSelectSection('materi');
                           },
                         }}
                       />
 
-                      {/* A. PERTANYAAN PERASAAN USER BESERTA TIPSNYA & STATUS PRE-TEST AWAL */}
+                      {/* A. PERTANYAAN PERASAAN USER BESERTA TIPSNYA */}
                       <section aria-labelledby="perasaan-heading" className="space-y-4">
                         <div data-tour-id="tour-feeling-selector">
                           <FeelingSelector />
-                        </div>
-
-                        {/* Status Pre-Test Awal (EPDS 10 Pertanyaan & Pemahaman 20 Pertanyaan — Hasil Awal Disembunyikan) */}
-                        <div
-                          data-tour-id="tour-pretest-card"
-                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[20px] border border-[#F5DCE4] bg-white px-4 py-4 sm:px-5"
-                        >
-                          <div className="flex items-start gap-3">
-                            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FBEDF1] text-[#C84B71]">
-                              <CheckCircle className="h-4 w-4" />
-                            </span>
-                            <div>
-                              <h3 className="font-heading text-sm sm:text-base font-bold text-[#2A2D22]">
-                                {isPretestCompleted
-                                  ? 'Pre-Test Awal Sudah Selesai & Tersimpan'
-                                  : 'Pre-Test Awal: Skrining EPDS (10 Pertanyaan) & Tes Pemahaman (20 Pertanyaan)'}
-                              </h3>
-                              <p className="text-xs text-[#6E6A6C] mt-0.5">
-                                {isPretestCompleted
-                                  ? 'Pre-Test hanya dapat dikerjakan 1 kali dan jawaban awal telah terekam. Silakan lanjutkan mempelajari materi Level 1–3.'
-                                  : 'Kerjakan Pre-Test awal (1 kali pengerjaan) sebelum memulai pembelajaran.'}
-                              </p>
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (!session) openLoginDialog();
-                              else if (isPretestCompleted) handleSelectSection('materi');
-                              else openAnxietyDialog('pretest');
-                            }}
-                            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-stretch sm:self-auto rounded-full bg-[#C84B71] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B23B60] active:scale-[0.98] cursor-pointer"
-                          >
-                            <span>
-                              {isPretestCompleted
-                                ? 'Mulai Belajar'
-                                : 'Mulai Pre-Test Awal'}
-                            </span>
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </button>
                         </div>
                       </section>
 
@@ -986,7 +936,7 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                         liveTitle="KEBUN BUNGA DELIMA"
                         bgText="KEBUN BUNGA DELIMA"
                         characterSrc="/hero-tips-kaka.webp"
-                        characterAlt="Pendamping Kebun Bunga Delima Buna Ceria"
+                        characterAlt="Pendamping Kebun Bunga Delima Bina Petta"
                         bgGradientClass="bg-gradient-to-r from-[#9E3131] via-[#C44242] to-[#9E3131]"
                         shadowClass="shadow-[0_8px_24px_rgba(158,49,49,0.12),0_2px_6px_rgba(0,0,0,0.04)]"
                         accentColor="#B83838"
@@ -1196,20 +1146,6 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                               <Save className="h-4 w-4" />
                               <span>Simpan Perubahan Profil</span>
                             </button>
-
-                            {!isPretestCompleted && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  if (!session) openLoginDialog();
-                                  else openAnxietyDialog('pretest');
-                                }}
-                                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-pink-200 bg-[#FDF2F5] px-4 py-2 text-xs font-bold text-[#C84B71] hover:bg-pink-100 transition-colors cursor-pointer"
-                              >
-                                <Sparkles className="h-3.5 w-3.5" />
-                                <span>Kerjakan Pre-Test Awal</span>
-                              </button>
-                            )}
                           </div>
                         </form>
 

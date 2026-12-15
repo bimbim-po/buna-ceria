@@ -17,9 +17,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Buna Ceria — Ruang Belajar Kehamilan',
+  title:
+    'BINA PETTA — Bimbingan Ibu Nifas Agar Pintar, Emosi, Terkendali, Tercukupinya Asi',
   description:
-    'Ruang belajar kehamilan berbahasa Indonesia untuk ibu hamil dan calon ibu. Baca materi bertahap, kenali perasaan, dan terhubung dengan bidan pendamping.',
+    'BINA PETTA (“Bimbingan Ibu Nifas Agar Pintar, Emosi, Terkendali, Tercukupinya Asi”) adalah webapp pembelajaran ibu masa nifas untuk meningkatkan pengetahuan mengatasi kecemasan dan memahami kecukupan ASI.',
 };
 
 export const viewport: Viewport = {

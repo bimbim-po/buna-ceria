@@ -84,7 +84,7 @@ export function AdminDashboard() {
           Akses Terbatas Khusus Lisensi Admin
         </h2>
         <p className="mt-1.5 max-w-md mx-auto text-xs sm:text-sm text-[#6E6A6C]">
-          Halaman ini hanya dapat dilihat oleh akun yang memiliki lisensi resmi sebagai Admin Buna Ceria.
+          Halaman ini hanya dapat dilihat oleh akun yang memiliki lisensi resmi sebagai Admin Bina Petta.
         </p>
         <button
           type="button"
@@ -196,7 +196,7 @@ export function AdminDashboard() {
           : existing?.content ?? [
               {
                 type: 'paragraph',
-                text: 'Materi pembelajaran kehamilan Buna Ceria.',
+                text: 'Materi pembelajaran masa nifas Bina Petta.',
               },
             ],
     };
@@ -596,7 +596,7 @@ export function AdminDashboard() {
                   onChange={(e) =>
                     setEditingUser({ ...editingUser, email: e.target.value })
                   }
-                  placeholder="putri@bunaceria.id"
+                  placeholder="putri@binapetta.id"
                   className="mt-1 w-full rounded-xl border border-gray-200 px-3.5 py-2 text-xs sm:text-sm"
                 />
               </div>

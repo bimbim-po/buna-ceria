@@ -1,4 +1,4 @@
-// Lapisan data terpusat (Mock API + LocalStorage Persistence) untuk Buna Ceria (Teman Kasih).
+// Lapisan data terpusat (Mock API + LocalStorage Persistence) untuk Bina Petta (Teman Kasih).
 // Mendukung 3 Role sesuai Client Brief: Pengunjung Umum, Pengguna Terdaftar, dan Admin.
 
 import { mockUsers } from '@/data/users';
@@ -93,6 +93,8 @@ export function getAllUsers(): MockUser[] {
   const raw = !saved || saved.length === 0 ? [...mockUsers] : saved;
   return raw.map((u) => ({
     ...u,
+    name: u.name.replace(/Buna Ceria/gi, 'Bina Petta'),
+    email: u.email.replace(/@bunaceria\.id$/i, '@binapetta.id'),
     trimesterLabel:
       u.role === 'admin' ? u.trimesterLabel : normalizeNifasLabel(u.trimesterLabel),
   }));
@@ -121,10 +123,21 @@ export function getDemoAccounts(): Pick<
 export function getSession(): UserSession | null {
   const session = storage.getItem<UserSession | null>(STORAGE_KEYS.SESSION, null);
   if (!session) return null;
-  if (session.role !== 'admin' && (!session.trimesterLabel || session.trimesterLabel.startsWith('Trimester'))) {
+  const normalizedName = session.name.replace(/Buna Ceria/gi, 'Bina Petta');
+  const normalizedEmail = session.email.replace(/@bunaceria\.id$/i, '@binapetta.id');
+  const needsBrandUpdate =
+    normalizedName !== session.name || normalizedEmail !== session.email;
+  const needsNifasUpdate =
+    session.role !== 'admin' &&
+    (!session.trimesterLabel || session.trimesterLabel.startsWith('Trimester'));
+  if (needsBrandUpdate || needsNifasUpdate) {
     const normalized: UserSession = {
       ...session,
-      trimesterLabel: normalizeNifasLabel(session.trimesterLabel),
+      name: normalizedName,
+      email: normalizedEmail,
+      trimesterLabel: needsNifasUpdate
+        ? normalizeNifasLabel(session.trimesterLabel)
+        : session.trimesterLabel,
     };
     storage.setItem(STORAGE_KEYS.SESSION, normalized);
     return normalized;
@@ -137,6 +150,7 @@ export function login(
   password: string
 ): { success: true; session: UserSession } | { success: false; error: string } {
   const cleanId = identifier.trim().toLowerCase();
+  const normalizedId = cleanId.replace(/@bunaceria\.id$/i, '@binapetta.id');
   const cleanPhone = identifier.replace(/[\s\-]/g, '').trim();
 
   if (!cleanId) {
@@ -157,6 +171,7 @@ export function login(
   const matchedUser = users.find(
     (u) =>
       u.email.toLowerCase() === cleanId ||
+      u.email.toLowerCase() === normalizedId ||
       u.phone.replace(/[\s\-]/g, '') === cleanPhone
   );
 
@@ -474,7 +489,7 @@ export function getAnxietySubmission(userId: string): AnxietySubmission | null {
 export function saveAnxietyAnswers(
   userId: string,
   answers: Record<string, 0 | 1 | 2 | 3>,
-  phase: 'pretest' | 'posttest' = 'pretest'
+  phase: 'pretest' | 'posttest' = 'posttest'
 ): AnxietySubmission {
   const currentProgress = getUserProgress(userId);
 

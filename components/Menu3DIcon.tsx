@@ -21,7 +21,7 @@ interface Menu3DIconProps {
 }
 
 /**
- * Ikon 3D Clay / Glossy Realistis sesuai referensi desain menu Buna Ceria.
+ * Ikon 3D Clay / Glossy Realistis sesuai referensi desain menu Bina Petta.
  * Menggunakan multi-layer SVG gradients, specular highlight, dan drop shadow lembut.
  */
 export function Menu3DIcon({ name, className = 'h-6 w-6' }: Menu3DIconProps) {

@@ -14,7 +14,7 @@ export const anxietyIntroTitle =
 export const anxietyIntroSubtitle = 'Yuk, Kenali Perasaan Bunda! ❤️';
 
 export const anxietyIntroDescription =
-  'Selama masa nifas, Bunda mungkin mengalami berbagai perubahan perasaan. Melalui skrining Edinburgh Postnatal Depression Scale (EPDS) yang terdiri dari 10 pertanyaan berikut, BUNA CERIA mengajak Bunda mengenali kondisi perasaan Bunda saat ini.';
+  'Selama masa nifas, Bunda mungkin mengalami berbagai perubahan perasaan. Melalui skrining Edinburgh Postnatal Depression Scale (EPDS) yang terdiri dari 10 pertanyaan berikut, BINA PETTA mengajak Bunda mengenali kondisi perasaan Bunda saat ini.';
 
 export const anxietyInstructions: string[] = [
   'Bacalah setiap pernyataan dengan teliti.',

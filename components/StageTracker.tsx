@@ -81,7 +81,7 @@ export function StageTracker({
 
       <div className="pb-1">
         <ol
-          aria-label="3 Level Tahapan Pembelajaran Buna Ceria"
+          aria-label="3 Level Tahapan Pembelajaran Bina Petta"
           className="flex w-full items-start justify-between px-1 py-2 sm:px-4 md:px-6 lg:px-8"
         >
           {stages.map((stage, idx) => {

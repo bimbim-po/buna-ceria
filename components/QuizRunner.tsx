@@ -41,7 +41,6 @@ export function QuizRunner() {
   >({});
   const [isFinished, setIsFinished] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isPretestMode, setIsPretestMode] = useState<boolean>(false);
 
   const currentQuestion = questions[currentIdx];
 
@@ -91,7 +90,7 @@ export function QuizRunner() {
       setSelectedOption(null);
       setIsSubmitted(false);
     } else {
-      handleSaveQuizScore(correctCount, totalQuestions, isPretestMode);
+      handleSaveQuizScore(correctCount, totalQuestions, false);
       setIsFinished(true);
     }
   }, [
@@ -99,7 +98,6 @@ export function QuizRunner() {
     totalQuestions,
     handleSaveQuizScore,
     correctCount,
-    isPretestMode,
   ]);
 
   const handleRestartQuiz = () => {
@@ -364,30 +362,9 @@ export function QuizRunner() {
       <div className="mx-auto w-full max-w-3xl">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-4">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 rounded-full bg-[#FAF4F6] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setIsPretestMode(false)}
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-all cursor-pointer ${
-                  !isPretestMode
-                    ? 'bg-white text-[#56632A] shadow-2xs'
-                    : 'text-[#767A6E] hover:text-[#2A2D22]'
-                }`}
-              >
-                Post Test (Level 4)
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsPretestMode(true)}
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-all cursor-pointer ${
-                  isPretestMode
-                    ? 'bg-white text-[#C84B71] shadow-2xs'
-                    : 'text-[#767A6E] hover:text-[#2A2D22]'
-                }`}
-              >
-                Pre-Test Materi
-              </button>
-            </div>
+            <span className="rounded-full bg-[#F5F8EB] border border-[#C5D49B] px-3 py-1 text-xs font-bold text-[#56632A]">
+              Post-Test Pemahaman
+            </span>
 
             <span className="rounded-full bg-pink-50 border border-pink-100 px-3.5 py-1 text-xs font-bold text-pink-700 sm:text-sm">
               Soal {currentIdx + 1} / {totalQuestions}

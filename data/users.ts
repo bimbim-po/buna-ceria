@@ -1,11 +1,11 @@
 import { MockUser } from '@/types';
 
-// Data pengguna terdaftar & Admin sesuai masa nifas Buna Ceria
+// Data pengguna terdaftar & Admin sesuai masa nifas Bina Petta
 export const mockUsers: MockUser[] = [
   {
     id: 'user-1',
     name: 'Bunda Nadia Pratiwi',
-    email: 'nadia@bunaceria.id',
+    email: 'nadia@binapetta.id',
     phone: '081200001111',
     password: 'kasih123',
     trimesterLabel: 'Nifas Hari ke 1-2 Hari',
@@ -14,7 +14,7 @@ export const mockUsers: MockUser[] = [
   {
     id: 'user-2',
     name: 'Bunda Raras Wulandari',
-    email: 'raras@bunaceria.id',
+    email: 'raras@binapetta.id',
     phone: '081200002222',
     password: 'kasih123',
     trimesterLabel: 'Nifas Hari ke 3-7 Hari',
@@ -23,7 +23,7 @@ export const mockUsers: MockUser[] = [
   {
     id: 'user-3',
     name: 'Bunda Sinta Maharani',
-    email: 'sinta@bunaceria.id',
+    email: 'sinta@binapetta.id',
     phone: '081200003333',
     password: 'kasih123',
     trimesterLabel: 'Nifas Hari ke 8-28 Hari',
@@ -31,8 +31,8 @@ export const mockUsers: MockUser[] = [
   },
   {
     id: 'admin-1',
-    name: 'Kak Faiza (Admin Buna Ceria)',
-    email: 'admin@bunaceria.id',
+    name: 'Kak Faiza (Admin Bina Petta)',
+    email: 'admin@binapetta.id',
     phone: '085701308514',
     password: 'admin123',
     trimesterLabel: 'Administrator',

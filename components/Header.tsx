@@ -86,7 +86,7 @@ export function Header({
     <>
       <header className="sticky top-0 z-40 w-full shrink-0 border-b border-[#F5DCE4] bg-white/95 backdrop-blur-md px-4 py-3 sm:px-8 shadow-[0_4px_20px_rgba(200,75,113,0.05)]">
         <div className="flex items-center justify-between gap-2.5 sm:gap-4">
-          {/* Sisi Kiri Mobile: Logo & Brand Buna Ceria (Poin 7: Hamburger dipindah ke kanan) */}
+          {/* Sisi Kiri Mobile: Logo & Brand Bina Petta (Poin 7: Hamburger dipindah ke kanan) */}
           <div className="flex items-center gap-2 lg:hidden shrink-0">
             <button
               type="button"
@@ -95,13 +95,13 @@ export function Header({
             >
               <Image
                 src="/logo.png"
-                alt="Buna Ceria"
+                alt="Bina Petta"
                 width={30}
                 height={30}
                 className="h-7 w-7 object-contain"
               />
               <span className="font-heading text-base font-bold text-[#2A2D22] whitespace-nowrap">
-                Buna Ceria
+                Bina Petta
               </span>
             </button>
           </div>

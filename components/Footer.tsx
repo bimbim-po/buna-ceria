@@ -8,7 +8,7 @@ import { getFooterContact } from '@/lib/api';
 export function Footer() {
   const contact = getFooterContact();
   const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-    'Halo Kak Faiza (Tim Buna Ceria), saya ingin berkonsultasi mengenai program edukasi kehamilan ini.'
+    'Halo Kak Faiza (Tim Bina Petta), saya ingin berkonsultasi mengenai program edukasi masa nifas ini.'
   )}`;
 
   return (
@@ -25,23 +25,23 @@ export function Footer() {
               <div className="flex items-center gap-3">
                 <Image
                   src="/logo.png"
-                  alt="Buna Ceria"
+                  alt="Bina Petta"
                   width={38}
                   height={38}
                   className="h-9 w-9 object-contain"
                 />
                 <div className="text-left">
                   <span className="block font-heading text-xl font-bold text-[#2A2D22] leading-tight">
-                    Buna Ceria
+                    Bina Petta
                   </span>
                   <span className="block text-xs text-[#6E6A6C]">
-                    Buna Ceria • Edukasi Masa Nifas
+                    Bina Petta • Edukasi Masa Nifas
                   </span>
                 </div>
               </div>
 
-              <p className="max-w-xs text-xs sm:text-[13px] leading-relaxed text-[#6E6A6C]">
-                Belajar hari ini untuk kesehatan Ibu dan kebahagiaan buah hati esok nanti.
+              <p className="max-w-sm text-xs sm:text-[13px] leading-relaxed text-[#6E6A6C]">
+                <strong className="font-semibold text-[#2A2D22]">BINA PETTA</strong> &mdash; &ldquo;Bimbingan Ibu Nifas Agar Pintar, Emosi, Terkendali, Tercukupinya Asi&rdquo;. Belajar hari ini untuk kesehatan Ibu dan kebahagiaan buah hati esok nanti.
               </p>
 
               <div className="flex items-center gap-2.5 pt-1">
@@ -49,7 +49,7 @@ export function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram Buna Ceria"
+                  aria-label="Instagram Bina Petta"
                   className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8E9B5E] text-white transition-opacity hover:opacity-85"
                 >
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -62,7 +62,7 @@ export function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="YouTube Buna Ceria"
+                  aria-label="YouTube Bina Petta"
                   className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8E9B5E] text-white transition-opacity hover:opacity-85"
                 >
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current">
@@ -71,7 +71,7 @@ export function Footer() {
                 </a>
                 <a
                   href="#top"
-                  aria-label="Website Buna Ceria"
+                  aria-label="Website Bina Petta"
                   className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8E9B5E] text-white transition-opacity hover:opacity-85"
                 >
                   <Globe className="h-3.5 w-3.5" />
@@ -87,7 +87,7 @@ export function Footer() {
             {/* Right Column: Narahubung Program */}
             <div className="md:col-span-6 space-y-3 flex flex-col items-center text-center sm:items-start sm:text-left">
               <h2 className="font-sans text-sm font-bold text-[#2A2D22]">
-                Narahubung Program Buna Ceria
+                Narahubung Program Bina Petta
               </h2>
 
               <div className="space-y-2.5 text-xs sm:text-[13px] text-[#4A4748] flex flex-col items-center sm:items-start">

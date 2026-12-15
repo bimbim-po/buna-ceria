@@ -11,7 +11,6 @@ import {
   ClipboardCheck,
   LayoutList,
   Lock,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { getAnxietyConfig, getQuizQuestions } from '@/lib/api';
@@ -33,7 +32,6 @@ export function AnxietyDialog() {
     session,
     progress,
     isAnxietyDialogOpen,
-    anxietyDialogPhase,
     closeAnxietyDialog,
     handleSubmitAnxiety,
     handleSaveQuizScore,
@@ -47,16 +45,9 @@ export function AnxietyDialog() {
   const { questions: passQuestions } = useMemo(() => getAnxietyConfig(), []);
   const quizQuestions = useMemo(() => getQuizQuestions(), []);
 
-  // Cek apakah Pre-Test atau Post-Test sudah pernah diselesaikan (Hanya bisa dikerjakan 1x)
-  const existingPassRecord =
-    anxietyDialogPhase === 'posttest'
-      ? progress?.posttestAnxiety
-      : progress?.initialPretestAnxiety;
-
-  const existingQuizRecord =
-    anxietyDialogPhase === 'posttest'
-      ? progress?.posttestQuiz
-      : progress?.initialPretestQuiz;
+  // Cek apakah Post-Test sudah pernah diselesaikan (Hanya bisa dikerjakan 1x)
+  const existingPassRecord = progress?.posttestAnxiety;
+  const existingQuizRecord = progress?.posttestQuiz;
 
   // Sub-tahap aktif dihitung secara deterministik dari status penyelesaian (tanpa cascading setState di useEffect):
   // 'pass' (10 pertanyaan skrining EPDS) -> 'quiz' (20 pertanyaan pemahaman) -> 'summary' (hasil akhir 1x pengerjaan)
@@ -107,7 +98,7 @@ export function AnxietyDialog() {
   const handlePassNext = () => {
     if (viewMode === 'list') {
       if (!allPassAnswered) return;
-      handleSubmitAnxiety(passAnswers, anxietyDialogPhase);
+      handleSubmitAnxiety(passAnswers, 'posttest');
       setQuizStep(0);
       scrollBodyToTop();
       return;
@@ -118,7 +109,7 @@ export function AnxietyDialog() {
       setSlideDir(1);
       setPassStep((prev) => prev + 1);
     } else {
-      handleSubmitAnxiety(passAnswers, anxietyDialogPhase);
+      handleSubmitAnxiety(passAnswers, 'posttest');
       setQuizStep(0);
       scrollBodyToTop();
     }
@@ -154,11 +145,7 @@ export function AnxietyDialog() {
         correct += 1;
       }
     });
-    handleSaveQuizScore(
-      correct,
-      totalQuizQuestions,
-      anxietyDialogPhase === 'pretest'
-    );
+    handleSaveQuizScore(correct, totalQuizQuestions, false);
     scrollBodyToTop();
   };
 
@@ -194,10 +181,7 @@ export function AnxietyDialog() {
     }
   };
 
-  const isPosttestMode = anxietyDialogPhase === 'posttest';
-  const phaseLabel = isPosttestMode
-    ? 'Post-Test Tahap Akhir (Hari ke-7)'
-    : 'Pre-Test Awal';
+  const phaseLabel = 'Post-Test Tahap Akhir (Hari ke-7)';
 
   const progressRatio =
     activeSubStage === 'pass'
@@ -255,11 +239,7 @@ export function AnxietyDialog() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-pink-100 text-[#C84B71]">
-                    {isPosttestMode ? (
-                      <Award className="h-5 w-5" strokeWidth={1.8} />
-                    ) : (
-                      <Sparkles className="h-5 w-5" strokeWidth={1.8} />
-                    )}
+                    <Award className="h-5 w-5" strokeWidth={1.8} />
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -279,12 +259,10 @@ export function AnxietyDialog() {
                       className="font-heading text-base sm:text-lg font-bold text-ink leading-tight mt-0.5 truncate"
                     >
                       {activeSubStage === 'pass'
-                        ? `${isPosttestMode ? 'Post-Test' : 'Pre-Test'} Skrining EPDS`
+                        ? 'Post-Test Skrining EPDS'
                         : activeSubStage === 'quiz'
-                        ? `${isPosttestMode ? 'Post-Test' : 'Pre-Test'} Pemahaman Materi (20 Soal)`
-                        : isPosttestMode
-                        ? 'Hasil Post-Test (Hari ke-7) Bunda'
-                        : 'Pre-Test Awal Tersimpan'}
+                        ? 'Post-Test Pemahaman Materi (20 Soal)'
+                        : 'Hasil Post-Test (Hari ke-7) Bunda'}
                     </h2>
                   </div>
                 </div>
@@ -324,7 +302,7 @@ export function AnxietyDialog() {
               ref={scrollBodyRef}
               className="flex-1 overflow-y-auto overflow-x-hidden px-5 py-4 sm:px-6 sm:py-5 space-y-4"
             >
-              {/* Indikator Tahapan Pre-Test / Post-Test (Bagian 1 EPDS 10 Soal + Bagian 2 Pemahaman 20 Soal) */}
+              {/* Indikator Tahapan Post-Test (Bagian 1 EPDS 10 Soal + Bagian 2 Pemahaman 20 Soal) */}
               {activeSubStage !== 'summary' && (
                 <div className="grid grid-cols-2 gap-2 rounded-2xl border border-pink-100 bg-[#FFF9FB] p-2">
                   <div
@@ -562,8 +540,7 @@ export function AnxietyDialog() {
                   <div className="rounded-[18px] border border-[#E4EAC9] bg-[#F7F9F0] px-4 py-3 text-xs leading-relaxed text-[#4A4D40]">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-bold text-[#56632A]">
-                        Bagian 2: {isPosttestMode ? 'Post-Test' : 'Pre-Test'}{' '}
-                        Pemahaman Materi Masa Nifas &amp; Kecukupan ASI (20 Pertanyaan)
+                        Bagian 2: Post-Test Pemahaman Materi Masa Nifas &amp; Kecukupan ASI (20 Pertanyaan)
                       </p>
                       <button
                         type="button"
@@ -584,7 +561,7 @@ export function AnxietyDialog() {
                       Pilih satu jawaban yang paling tepat pada 20 pertanyaan berikut. Tes ini hanya dapat dikerjakan 1 kali.
                     </p>
 
-                    {isPosttestMode && (
+                    {showPosttestReminder !== undefined && (
                       <div className="mt-2.5 border-t border-[#E4EAC9] pt-2.5">
                         <button
                           type="button"
@@ -773,7 +750,7 @@ export function AnxietyDialog() {
               )}
 
               {/* =============================================================
-                  SUB-STAGE 3: RINGKASAN HASIL (PRE-TEST DISEMBUNYIKAN, POST-TEST NILAI SAJA)
+                  SUB-STAGE 3: RINGKASAN HASIL POST-TEST (NILAI SAJA)
                  ============================================================= */}
               {activeSubStage === 'summary' && (
                 <motion.div
@@ -787,9 +764,7 @@ export function AnxietyDialog() {
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 shrink-0" />
                       <span>
-                        {isPosttestMode
-                          ? 'Post-Test Tahap Akhir (Hari ke-7) telah selesai dikerjakan (1x pengerjaan).'
-                          : 'Pre-Test Awal (EPDS 10 Pertanyaan & Pemahaman 20 Pertanyaan) telah selesai dikerjakan (1x pengerjaan).'}
+                        Post-Test Tahap Akhir (Hari ke-7) telah selesai dikerjakan (1x pengerjaan).
                       </span>
                     </div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] text-[#56632A] border border-[#C5D49B] shrink-0">
@@ -797,65 +772,49 @@ export function AnxietyDialog() {
                     </span>
                   </div>
 
-                  {!isPosttestMode ? (
-                    <div className="rounded-[24px] border border-[#F5DCE4] bg-[#FFF9FB] p-6 sm:p-7 text-center space-y-3">
-                      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FBEDF1] text-[#C84B71]">
-                        <Sparkles className="h-6 w-6" />
+                  {/* Ringkasan Nilai Pemahaman 20 Pertanyaan (Post-Test) */}
+                  {existingQuizRecord && (
+                    <div className="rounded-[22px] border border-[#E4EAC9] bg-[#F9FBF4] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#56632A]">
+                          Hasil Post-Test Pemahaman Materi (20 Pertanyaan)
+                        </span>
+                        <h4 className="font-heading text-lg font-bold text-[#2A2D22] mt-0.5">
+                          Skor Benar: {existingQuizRecord.score} dari{' '}
+                          {existingQuizRecord.maxScore} Soal (
+                          {existingQuizRecord.percentage}%)
+                        </h4>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#C5D49B] px-4 py-1.5 text-xs font-extrabold text-[#56632A] self-start sm:self-auto">
+                        <Award className="h-4 w-4" />
+                        <span>Nilai: {existingQuizRecord.percentage}%</span>
                       </span>
-                      <h4 className="font-heading text-lg sm:text-xl font-bold text-[#2A2D22]">
-                        Pre-Test Awal Bunda Sudah Tersimpan
-                      </h4>
-                      <p className="text-xs sm:text-sm leading-relaxed text-[#5F5B5D] max-w-lg mx-auto">
-                        Terima kasih Bunda telah menyelesaikan Pre-Test awal. Seluruh jawaban telah tersimpan secara otomatis dan hasil awal disembunyikan agar Bunda dapat fokus mempelajari materi dengan nyaman.
-                      </p>
                     </div>
-                  ) : (
-                    <>
-                      {/* Ringkasan Nilai Pemahaman 20 Pertanyaan (Post-Test) */}
-                      {existingQuizRecord && (
-                        <div className="rounded-[22px] border border-[#E4EAC9] bg-[#F9FBF4] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div>
-                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#56632A]">
-                              Hasil Post-Test Pemahaman Materi (20 Pertanyaan)
-                            </span>
-                            <h4 className="font-heading text-lg font-bold text-[#2A2D22] mt-0.5">
-                              Skor Benar: {existingQuizRecord.score} dari{' '}
-                              {existingQuizRecord.maxScore} Soal (
-                              {existingQuizRecord.percentage}%)
-                            </h4>
-                          </div>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#C5D49B] px-4 py-1.5 text-xs font-extrabold text-[#56632A] self-start sm:self-auto">
-                            <Award className="h-4 w-4" />
-                            <span>Nilai: {existingQuizRecord.percentage}%</span>
-                          </span>
-                        </div>
-                      )}
+                  )}
 
-                      {/* Kartu Nilai Skrining EPDS (Tanpa Kriteria / Analisis / Rekomendasi) */}
-                      {existingPassRecord && (
-                        <div className="rounded-[24px] border-2 border-[#F5DCE4] bg-[#FFFDFE] p-5 sm:p-6 shadow-[0_6px_24px_rgba(200,75,113,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                          <div>
-                            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#C84B71]">
-                              NILAI SKRINING EPDS (POST-TEST HARI KE-7)
-                            </span>
-                            <h4 className="font-heading text-base sm:text-lg font-bold text-[#2A2D22] mt-1">
-                              Skrining EPDS (10 Pertanyaan)
-                            </h4>
-                          </div>
+                  {/* Kartu Nilai Skrining EPDS (Tanpa Kriteria / Analisis / Rekomendasi) */}
+                  {existingPassRecord && (
+                    <div className="rounded-[24px] border-2 border-[#F5DCE4] bg-[#FFFDFE] p-5 sm:p-6 shadow-[0_6px_24px_rgba(200,75,113,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#C84B71]">
+                          NILAI SKRINING EPDS (POST-TEST HARI KE-7)
+                        </span>
+                        <h4 className="font-heading text-base sm:text-lg font-bold text-[#2A2D22] mt-1">
+                          Skrining EPDS (10 Pertanyaan)
+                        </h4>
+                      </div>
 
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="font-heading text-4xl sm:text-5xl font-black text-[#2A2D22]">
-                              <CountUpNumber
-                                value={existingPassRecord.totalScore}
-                              />
-                            </span>
-                            <span className="text-lg font-bold text-[#8C8896]">
-                              / {existingPassRecord.maxScore}
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                    </>
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-heading text-4xl sm:text-5xl font-black text-[#2A2D22]">
+                          <CountUpNumber
+                            value={existingPassRecord.totalScore}
+                          />
+                        </span>
+                        <span className="text-lg font-bold text-[#8C8896]">
+                          / {existingPassRecord.maxScore}
+                        </span>
+                      </div>
+                    </div>
                   )}
                 </motion.div>
               )}
@@ -929,9 +888,7 @@ export function AnxietyDialog() {
                     >
                       <span>
                         {quizStep === totalQuizQuestions - 1
-                          ? isPosttestMode
-                            ? 'Selesai & Lihat Hasil'
-                            : 'Selesai & Simpan Pre-Test'
+                          ? 'Selesai & Lihat Hasil'
                           : 'Soal Berikutnya'}
                       </span>
                       <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -950,11 +907,7 @@ export function AnxietyDialog() {
                       disabled={!allQuizAnswered}
                       className="btn-pill inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#C84B71] text-white px-6 py-2 text-sm font-bold shadow-2xs disabled:opacity-45 disabled:pointer-events-none cursor-pointer"
                     >
-                      <span>
-                        {isPosttestMode
-                          ? 'Simpan & Lihat Hasil Akhir'
-                          : 'Simpan & Selesai Pre-Test'}
-                      </span>
+                      <span>Simpan &amp; Lihat Hasil Akhir</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -963,22 +916,11 @@ export function AnxietyDialog() {
                 <div className="flex items-center">
                   <button
                     type="button"
-                    onClick={() =>
-                      handleFinishAndClose(isPosttestMode ? 'hasil' : 'materi')
-                    }
+                    onClick={() => handleFinishAndClose('hasil')}
                     className="btn-pill flex min-h-[44px] w-full items-center justify-center gap-2 border border-pink-200 bg-[#FFF7F9] px-5 py-2.5 text-sm font-bold text-[#C84B71] cursor-pointer"
                   >
-                    {isPosttestMode ? (
-                      <>
-                        <Award className="h-4 w-4" />
-                        <span>Buka Halaman Hasil Saya</span>
-                      </>
-                    ) : (
-                      <>
-                        <BookOpen className="h-4 w-4" />
-                        <span>Mulai Belajar Sekarang</span>
-                      </>
-                    )}
+                    <Award className="h-4 w-4" />
+                    <span>Buka Halaman Hasil Saya</span>
                   </button>
                 </div>
               )}

@@ -31,9 +31,7 @@ export function ResultSummary() {
     return getUserDayInfo(session?.id ?? 'guest');
   }, [session?.id, progress?.simulatedDayOffset, progress?.firstLoginAt]);
 
-  // Pre-test hanya digunakan untuk status penyelesaian (skor awal disembunyikan dari tampilan)
-  const initialPretestAnxiety = progress?.initialPretestAnxiety;
-  const initialPretestQuiz = progress?.initialPretestQuiz;
+  // Evaluasi akhir hanya Post-Test (tanpa Pre-Test)
   const posttestAnxiety = progress?.posttestAnxiety;
   const posttestQuiz = progress?.posttestQuiz;
   const visibleHistory = (progress?.testHistory || []).filter(
@@ -42,7 +40,6 @@ export function ResultSummary() {
       item.category !== 'pretest-materi'
   );
 
-  const isPretestComplete = Boolean(initialPretestAnxiety && initialPretestQuiz);
   const isPosttestComplete = Boolean(posttestAnxiety && posttestQuiz);
 
   return (
@@ -93,17 +90,6 @@ export function ResultSummary() {
             <ClipboardCheck className="h-5 w-5 text-[#C84B71]" />
             <span>Skrining EPDS (10 Pertanyaan)</span>
           </h4>
-
-          {!isPretestComplete && (
-            <button
-              type="button"
-              onClick={() => openAnxietyDialog('pretest')}
-              className="btn-pill inline-flex items-center gap-1.5 rounded-full bg-[#C84B71] hover:bg-[#b23b60] px-4 py-1.5 text-xs font-bold text-white shadow-2xs cursor-pointer"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Kerjakan Pre-Test Awal</span>
-            </button>
-          )}
         </div>
 
         {posttestAnxiety ? (
@@ -136,52 +122,41 @@ export function ResultSummary() {
               </span>
             </div>
           </div>
-        ) : isPretestComplete ? (
-          <div className="rounded-[22px] border border-[#C5D49B] bg-[#F7F9F2] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#56632A]">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>Pre-Test Awal Telah Tersimpan (1x Pengerjaan)</span>
-              </span>
-              <p className="text-xs text-[#5F5B5D] leading-relaxed">
-                Jawaban Pre-Test awal telah direkam untuk keperluan evaluasi penelitian. Nilai evaluasi akhir akan muncul di halaman ini setelah Bunda menyelesaikan Post-Test pada Hari ke-7.
-              </p>
-            </div>
-            {dayInfo.unlocked.posttestAnxiety ? (
-              <button
-                type="button"
-                onClick={() => openAnxietyDialog('posttest')}
-                className="btn-pill shrink-0 inline-flex items-center gap-1.5 bg-[#C84B71] hover:bg-[#b23b60] px-4 py-2 text-xs font-bold text-white shadow-2xs cursor-pointer"
-              >
-                <span>Kerjakan Post-Test Hari ke-7</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => enterWebApp('materi')}
-                className="btn-pill shrink-0 inline-flex items-center gap-1.5 border border-[#C5D49B] bg-white px-4 py-2 text-xs font-bold text-[#56632A] hover:bg-[#F5F8EB] cursor-pointer"
-              >
-                <span>Lanjutkan Materi Belajar</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        ) : (
+        ) : dayInfo.unlocked.posttestAnxiety ? (
           <div className="rounded-[22px] border border-dashed border-pink-200 bg-[#FFF9FB] p-6 text-center space-y-3">
             <p className="text-sm font-bold text-[#2A2D22]">
-              Yuk, Kerjakan Pre-Test Awal (EPDS 10 Pertanyaan &amp; Pemahaman 20 Pertanyaan)! ❤️
+              Post-Test Tahap Akhir (Hari ke-7) Sudah Terbuka! ❤️
             </p>
             <p className="text-xs text-[#5F5B5D] max-w-xl mx-auto">
-              Pre-Test dilakukan 1 kali di awal sebelum memulai pembelajaran.
+              Silakan kerjakan Post-Test Skrining EPDS (10 Pertanyaan) &amp; Quiz Pemahaman (20 Pertanyaan) untuk melihat hasil evaluasi akhir Bunda.
             </p>
             <button
               type="button"
-              onClick={() => openAnxietyDialog('pretest')}
+              onClick={() => openAnxietyDialog('posttest')}
               className="btn-pill inline-flex items-center gap-2 bg-[#C84B71] hover:bg-[#b23b60] px-5 py-2.5 text-xs font-bold text-white shadow-2xs cursor-pointer"
             >
               <Sparkles className="h-4 w-4" />
-              <span>Mulai Pre-Test Awal Sekarang</span>
+              <span>Kerjakan Post-Test Hari ke-7</span>
+            </button>
+          </div>
+        ) : (
+          <div className="rounded-[22px] border border-[#C5D49B] bg-[#F7F9F2] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#56632A]">
+                <Lock className="h-4 w-4 shrink-0" />
+                <span>Post-Test Evaluasi Akhir Terbuka pada Hari ke-7</span>
+              </span>
+              <p className="text-xs text-[#5F5B5D] leading-relaxed">
+                Saat ini Bunda berada di Hari ke-{dayInfo.dayNumber}. Evaluasi Post-Test (Skrining EPDS 10 Pertanyaan &amp; Quiz Pemahaman 20 Pertanyaan) akan terbuka pada Hari ke-7 pembelajaran.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => enterWebApp('materi')}
+              className="btn-pill shrink-0 inline-flex items-center gap-1.5 border border-[#C5D49B] bg-white px-4 py-2 text-xs font-bold text-[#56632A] hover:bg-[#F5F8EB] cursor-pointer"
+            >
+              <span>Lanjutkan Materi Belajar</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         )}

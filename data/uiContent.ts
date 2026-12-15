@@ -2,10 +2,10 @@
 
 export const uiContent = {
   brand: {
-    name: 'Buna Ceria',
-    shortName: 'Buna Ceria',
-    subBrand: 'Team Buna Ceria',
-    loadingText: 'Menyiapkan ruang belajar Buna Ceria...',
+    name: 'Bina Petta',
+    shortName: 'Bina Petta',
+    subBrand: 'Team Bina Petta',
+    loadingText: 'Menyiapkan ruang belajar Bina Petta...',
   },
   navItems: [
     { id: 'beranda', label: 'Beranda', href: '#beranda' },
@@ -41,8 +41,8 @@ export const uiContent = {
   feelingsSection: {
     sectionTitle: 'Apa yang Sedang Bunda Rasakan Hari Ini?',
     sectionSubtitle:
-      'Pilih perasaan yang sedang Bunda hadapi selama masa nifas untuk melihat tips praktis, atau isi Skrining EPDS agar tersimpan di riwayat Bunda.',
-    checkAnxietyButton: 'Isi Skrining EPDS (10 Soal)',
+      'Pilih perasaan yang sedang Bunda hadapi selama masa nifas untuk melihat saran praktis serta rekomendasi modul bacaan yang sesuai.',
+    checkAnxietyButton: 'Baca Modul Terkait',
     contactExpertButton: 'Tanya Bidan / Ahli',
   },
   learningSection: {
@@ -74,7 +74,7 @@ export const uiContent = {
     contactButton: 'Hubungi via WhatsApp',
     callButton: 'Telepon',
     whatsappDefaultMessage:
-      'Halo Bidan/Konselor Buna Ceria, saya ingin berkonsultasi seputar masa nifas dan menyusui.',
+      'Halo Bidan/Konselor Bina Petta, saya ingin berkonsultasi seputar masa nifas dan menyusui.',
   },
   referencesSection: {
     sectionTitle: 'Daftar Pustaka',

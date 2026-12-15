@@ -77,14 +77,14 @@ export function LandingPage() {
             >
               <Image
                 src="/logo.png"
-                alt="Buna Ceria"
+                alt="Bina Petta"
                 width={38}
                 height={38}
                 className="h-9 w-9 shrink-0 object-contain transition-transform group-hover:scale-105"
               />
               <div className="whitespace-nowrap text-left">
                 <span className="block font-heading text-base sm:text-lg font-bold text-[#2A2D22] leading-tight">
-                  Buna Ceria
+                  Bina Petta
                 </span>
                 <span className="block text-[11px] text-[#767A6E] leading-tight">
                   Edukasi Ibu Nifas
@@ -239,12 +239,17 @@ export function LandingPage() {
 
               <p className="mt-5 max-w-md lg:max-w-lg text-xs sm:text-[14.5px] leading-[1.75] text-[#6E6A6C]">
                 <strong className="font-semibold text-[#2A2D22]">
-                  Buna Ceria
+                  BINA PETTA
                 </strong>{' '}
-                adalah webapp pembelajaran ibu masa nifas, meningkatkan
+                (
+                <span className="font-medium text-[#2A2D22]">
+                  &ldquo;Bimbingan Ibu Nifas Agar Pintar, Emosi, Terkendali,
+                  Tercukupinya Asi&rdquo;
+                </span>
+                ) adalah webapp pembelajaran ibu masa nifas, meningkatkan
                 pengetahuan tentang cara mengatasi kecemasan dan memahami
                 kecukupan ASI agar ibu dapat menjalani masa pemulihan dan
-                merawat bayi dengan lebih percaya.
+                merawat bayi dengan lebih percaya diri.
               </p>
 
               {/* 2 Action Buttons: Selalu Bersebelahan 1 Baris di Mobile & Desktop */}
@@ -301,7 +306,7 @@ export function LandingPage() {
 
                 <Image
                   src="/hero-landing-reference.webp"
-                  alt="Ibu masa nifas memeluk buah hati dengan hangat — Buna Ceria"
+                  alt="Ibu masa nifas memeluk buah hati dengan hangat — Bina Petta"
                   width={960}
                   height={960}
                   priority
@@ -473,14 +478,14 @@ export function LandingPage() {
                 <div className="relative h-28 w-28 shrink-0">
                   <Image
                     src="/feature-consult.webp"
-                    alt="Belajar di BUNA CERIA!"
+                    alt="Belajar di BINA PETTA!"
                     fill
                     sizes="112px"
                     className="object-contain"
                   />
                 </div>
                 <h3 className="mt-3.5 font-sans text-xs sm:text-[13.5px] font-bold text-[#2A2D22] leading-snug">
-                  Belajar di BUNA CERIA!
+                  Belajar di BINA PETTA!
                 </h3>
                 <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#767A6E]">
                   Temukan informasi, edukasi, dan aktivitas menarik untuk
@@ -560,10 +565,10 @@ export function LandingPage() {
                 <CheckCircle2 className="h-5 w-5" strokeWidth={1.8} />
               </span>
               <h3 className="mt-4 truncate font-sans text-sm sm:text-[15px] font-bold text-[#2A2D22] group-hover:text-[#8E9B5E] transition-colors">
-                Skrining EPDS &amp; Kuis
+                Post-Test EPDS &amp; Kuis
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#767A6E]">
-                Pre-Test awal dan Post-Test Tahap Akhir (Hari ke-7) untuk mengukur ketenangan dan pemahaman Bunda.
+                Evaluasi Post-Test Tahap Akhir (Hari ke-7) berupa Skrining EPDS dan Kuis untuk mengukur kondisi perasaan serta pemahaman Bunda.
               </p>
             </div>
 
@@ -601,7 +606,7 @@ export function LandingPage() {
                 <div className="relative aspect-square max-w-[380px] mx-auto w-full overflow-hidden rounded-[24px] bg-[#FAF3E6] shadow-sm">
                   <Image
                     src="/scan-1.webp"
-                    alt="Ibu Masa Nifas Memeluk Buah Hati — Daftar Pustaka Buna Ceria"
+                    alt="Ibu Masa Nifas Memeluk Buah Hati — Daftar Pustaka Bina Petta"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover transition-transform duration-500 hover:scale-105"
@@ -625,7 +630,7 @@ export function LandingPage() {
                     Daftar Pustaka &amp; Rujukan Medis
                   </h2>
                   <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#6E6A6C] max-w-xl">
-                    Seluruh materi edukasi dan panduan di Buna Ceria disusun berdasarkan literatur kebidanan, pedoman kesehatan ibu dan anak, serta jurnal ilmiah yang kredibel.
+                    Seluruh materi edukasi dan panduan di Bina Petta disusun berdasarkan literatur kebidanan, pedoman kesehatan ibu dan anak, serta jurnal ilmiah yang kredibel.
                   </p>
                 </div>
 

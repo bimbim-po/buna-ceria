@@ -1,4 +1,4 @@
-// Definisi tipe data utama untuk aplikasi Buna Ceria (Teman Kasih)
+// Definisi tipe data utama untuk aplikasi Bina Petta (Teman Kasih)
 
 export type CompletionStatus = 'terkunci' | 'terbuka' | 'selesai';
 

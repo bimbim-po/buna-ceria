@@ -1,4 +1,4 @@
-// Klien Integrasi Supabase untuk Buna Ceria (Teman Kasih)
+// Klien Integrasi Supabase untuk Bina Petta (Teman Kasih)
 // Mendukung sinkronisasi otomatis (Cloud Sync + Offline-First LocalStorage)
 
 import { AnxietySubmission, MockUser, UserProgress } from '@/types';
@@ -166,7 +166,7 @@ export async function syncAnxietyToSupabase(
       headers: getHeaders(false),
       body: JSON.stringify({
         user_id: submission.userId,
-        phase: submission.phase || 'pretest',
+        phase: submission.phase || 'posttest',
         total_score: submission.totalScore,
         max_score: submission.maxScore,
         level: submission.level,
@@ -204,7 +204,7 @@ export async function pushAllLocalDataToSupabase(
     return {
       ok: true,
       syncedUsers: users.length,
-      message: `Berhasil menyinkronkan ${users.length} akun pengguna beserta progres Pre-Test & Post-Test ke Supabase!`,
+      message: `Berhasil menyinkronkan ${users.length} akun pengguna beserta progres evaluasi Post-Test ke Supabase!`,
     };
   } catch (err) {
     return {

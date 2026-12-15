@@ -1,6 +1,6 @@
 import { StageDefinition } from '@/types';
 
-// Definisi 3 Level Tahapan Pembelajaran di Buna Ceria (Masa Nifas)
+// Definisi 3 Level Tahapan Pembelajaran di Bina Petta (Masa Nifas)
 // Level 1: Materi (4 Materi)
 // Level 2: Refleksi Diri dan Tips
 // Level 3: Bunga Delima (Jika ditekan langsung menuju menu Kebun Bunga Delima)

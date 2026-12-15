@@ -569,7 +569,7 @@ export function PomegranateGarden() {
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FBEDF1] px-3 py-1 text-xs font-bold text-[#C84B71] mb-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Taman Edukasi Ibu Nifas Buna Ceria</span>
+                <span>Taman Edukasi Ibu Nifas Bina Petta</span>
               </div>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2A2D22]">
                 Kebun Buah Delima Bunda
