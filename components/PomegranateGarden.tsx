@@ -954,7 +954,7 @@ export function PomegranateGarden() {
                 className={`absolute inset-0 bg-cover bg-center transition-all duration-700 ${
                   isVideoPlaying ? 'opacity-45 scale-105' : 'opacity-30 scale-100'
                 }`}
-                style={{ backgroundImage: "url('/hero-banner-beranda.webp')" }}
+                style={{ backgroundImage: "url('/hero-banner-tips.webp')" }}
               />
               <div className="relative z-10 flex items-center justify-between w-full">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-black/50 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white border border-white/20">

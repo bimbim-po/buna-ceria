@@ -484,13 +484,11 @@ export function HomeContent({ initialMode }: { initialMode?: AppMode }) {
                         liveTitle="BINA PETTA"
                         characterSrc="/hero-beranda-ibu.webp"
                         characterAlt="Ibu Masa Nifas Bahagia Bina Petta"
-                        bgGradientClass="bg-gradient-to-r from-[#9E3131] via-[#C44242] to-[#9E3131]"
-                        shadowClass="shadow-[0_8px_24px_rgba(122,36,36,0.12),0_2px_6px_rgba(0,0,0,0.04)]"
-                        accentColor="#B83838"
-                        subtitleColor="#FFF1D9"
-                        subtitleTextShadow="0 1px 3px rgba(55, 25, 10, 0.85), 0 2px 8px rgba(40, 15, 5, 0.55)"
+                        bgGradientClass="bg-gradient-to-r from-[#4E1E2F] via-[#66283F] to-[#4E1E2F]"
+                        shadowClass="shadow-[0_8px_24px_rgba(78,30,47,0.10),0_2px_6px_rgba(0,0,0,0.04)]"
+                        accentColor="#8E3556"
                         leftBadge={{
-                          icon: <Sparkles className="h-3 w-3 text-amber-100" />,
+                          icon: <Sparkles className="h-3 w-3 text-pink-200" />,
                           label: 'WebApp Bina Petta',
                         }}
                         showLiveSubtitle={true}
